@@ -276,6 +276,213 @@
             .mx-box.b { height: 90px; }
             .mx-box.a { width: 90px; }
         }
+
+        /* ═══ Widoki: pasek zakładek (zostaje przy przewijaniu) ═══ */
+        .stepbar { position: sticky; top: 0; z-index: 50; background: var(--paper); border-bottom: 1px solid var(--line-2); }
+        .stepbar-inner { padding: 8px var(--gutter); display: flex; align-items: center; gap: 10px 16px; flex-wrap: wrap; }
+        .view-switch { display: inline-flex; gap: 2px; padding: 4px; background: var(--paper-3); border-radius: var(--r-pill); }
+        .view-btn { padding: 8px 18px; background: transparent; border: none; border-radius: var(--r-pill); color: var(--ink-2); font-family: var(--font-sans); font-size: 14px; font-weight: 600; cursor: pointer; transition: background-color .15s ease, color .15s ease; white-space: nowrap; }
+        .view-btn:hover { color: var(--ink); }
+        .view-btn[aria-selected="true"] { background: var(--yellow); color: var(--yellow-ink); }
+        .lab-steps { display: flex; gap: 2px; flex-wrap: wrap; }
+        .lab-steps a { padding: 6px 11px; border-radius: var(--r-pill); font-family: var(--font-mono); font-size: 12px; letter-spacing: .02em; color: var(--ink-2); text-decoration: none; white-space: nowrap; transition: background-color .15s ease, color .15s ease; }
+        .lab-steps a:hover { background: var(--paper-2); color: var(--ink); }
+        .lab-steps a.now { background: var(--ink); color: var(--paper); }
+        .lab-status { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: var(--r-pill); background: var(--paper-3); color: var(--ink); font-family: var(--font-mono); font-size: 12px; white-space: nowrap; }
+        .lab-status[data-state="ready"] { background: var(--green-soft); color: var(--green-ink); }
+        .lab-status[data-state="busy"] { background: var(--yellow-soft); color: var(--yellow-ink); }
+        .lab-status[data-state="error"] { background: var(--red-soft); color: var(--red-ink); }
+        [hidden] { display: none !important; }
+
+        /* ═══ Laboratorium ═══ */
+        #view-lab .sec { scroll-margin-top: 64px; }
+        .lab-hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px 40px; align-items: center; }
+        .lab-hero-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 20px; }
+        .lab-note { font-size: 14px; color: var(--ink-2); }
+        .lab-hero-stats { display: flex; gap: 12px; }
+        .lab-stat { border-radius: var(--r-lg); padding: 16px 20px; min-width: 150px; }
+        .lab-stat b { display: block; font-family: var(--font-display); font-weight: 700; font-size: 30px; line-height: 1.1; }
+        .lab-stat span { font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+        .btn-lg { padding: 12px 26px; font-size: 16px; }
+        .btn:disabled { opacity: .5; cursor: not-allowed; }
+        .btn:disabled:active { transform: none; }
+
+        .split { display: grid; grid-template-columns: minmax(0, 23rem) minmax(0, 1fr); gap: 32px; align-items: start; }
+        .prose { display: flex; flex-direction: column; gap: 12px; font-size: 15.5px; line-height: 1.6; color: var(--ink-2); }
+        .prose strong { color: var(--ink); }
+        .prose .formula { font-family: var(--font-display); font-size: 26px; font-weight: 600; color: var(--ink); padding: 6px 0; }
+        .prose ol { margin: 0; padding-left: 1.3em; display: flex; flex-direction: column; gap: 6px; }
+        .prose ol b { color: var(--ink); }
+        .mv { font-family: var(--font-display); font-style: italic; font-weight: 600; color: var(--ink); }
+        .mv.live { color: var(--blue-600); }
+        .lab-col { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+        .lab-stack { display: flex; flex-direction: column; gap: 16px; }
+        .lab-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .lab-spread { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+        .lab-label { font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink); }
+        .lab-caption { font-size: 13px; line-height: 1.5; color: var(--ink-2); }
+        .lab-meta { font-family: var(--font-mono); font-size: 12px; color: var(--ink-2); }
+        .lab-rule { border: none; border-top: 1px dashed var(--line-2); }
+        .lab-wait { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 12px 16px; border-radius: var(--r-md); background: var(--paper-2); border: 1px dashed var(--line-strong); font-size: 14px; color: var(--ink-2); }
+        .lab-error { padding: 12px 16px; border-radius: var(--r-md); background: var(--red-soft); color: var(--red-ink); font-size: 14px; }
+        .lab-notice { padding: 14px 18px; border-radius: var(--r-md); background: var(--yellow-soft); color: var(--yellow-ink); font-size: 15px; margin-top: 20px; }
+        .lab-notice b { display: block; font-family: var(--font-display); }
+
+        /* Pobieranie modelu */
+        .lab-load { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+        .lab-bar { flex: 1 1 180px; height: 12px; background: var(--paper-3); border-radius: var(--r-pill); overflow: hidden; }
+        .lab-bar i { display: block; height: 100%; width: 0; background: var(--yellow); transition: width .2s ease; }
+
+        /* Pole pytania i odpowiedź */
+        .lab-ask { display: flex; gap: 10px; }
+        .lab-field { flex: 1; min-width: 0; padding: 10px 14px; border: 1px solid var(--line-strong); border-radius: var(--r-md); background: var(--surface); color: var(--ink); font-family: var(--font-sans); font-size: 15px; }
+        textarea.lab-field { font-family: var(--font-mono); font-size: 13px; line-height: 1.5; width: 100%; resize: vertical; }
+        p.lab-field { background: var(--paper-2); display: flex; align-items: center; }
+        .lab-answer { min-height: 3.2em; padding: 12px 16px; border-radius: var(--r-md); background: var(--paper-2); border: 1px solid var(--line-2); font-size: 15px; line-height: 1.55; color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere; }
+        .lab-answer.empty { color: var(--ink-3); }
+        .lab-answer.busy::after { content: "▍"; color: var(--ink-3); animation: pulse 1s ease-in-out infinite; }
+
+        /* Przełączniki (pełne pigułki) */
+        .seg { display: inline-flex; gap: 2px; padding: 4px; background: var(--paper-3); border-radius: var(--r-pill); }
+        .seg button { min-width: 40px; padding: 6px 12px; background: transparent; border: none; border-radius: var(--r-pill); font-family: var(--font-mono); font-size: 13px; font-weight: 500; color: var(--ink-2); cursor: pointer; }
+        .seg button[aria-pressed="true"] { background: var(--yellow); color: var(--yellow-ink); }
+        .seg button:disabled { cursor: not-allowed; opacity: .6; }
+        .pick { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border: 1px solid var(--line-strong); border-radius: var(--r-pill); background: var(--surface); color: var(--ink); font-family: var(--font-sans); font-size: 14px; font-weight: 600; cursor: pointer; text-align: left; transition: background-color .15s ease, border-color .15s ease; }
+        .pick:hover { background: var(--paper-2); }
+        .pick[aria-pressed="true"] { background: var(--yellow); border-color: var(--yellow); color: var(--yellow-ink); }
+        .pick:disabled { opacity: .55; cursor: not-allowed; }
+        .pick.q { font-weight: 500; font-size: 13.5px; }
+
+        /* Mapa wag */
+        .wmap-blocks { display: grid; font-family: var(--font-mono); font-size: 11px; color: var(--ink-2); text-align: center; margin-bottom: 4px; }
+        .wmap-canvas { position: relative; }
+        .wmap { display: block; width: 100%; height: auto; }
+        .m-rect { fill: var(--surface); stroke: var(--line-2); stroke-width: 1; transition: fill .25s ease, opacity .15s ease; }
+        .m-cell.on.k-attention .m-rect { fill: var(--ink-3); stroke: var(--ink-3); }
+        .m-cell.on.k-conv .m-rect { fill: var(--line-2); stroke: var(--line-strong); }
+        .m-cell.on.k-mlp .m-rect { fill: var(--paper-3); stroke: var(--line-2); }
+        .m-cell.dim { opacity: .28; }
+        .m-strip { fill: var(--blue); display: none; }
+        .m-cell.adapted .m-strip { display: block; }
+        .hatch-bg { fill: var(--paper-2); }
+        .hatch-line { stroke: var(--line-strong); stroke-width: 1.6; }
+        .wmap-slab { position: absolute; left: 50%; transform: translate(-50%, -50%); padding: 4px 12px; background: var(--surface); border: 1px solid var(--line-2); border-radius: var(--r-pill); font-size: 12.5px; color: var(--ink-2); white-space: nowrap; pointer-events: none; }
+        .wmap-slab b { color: var(--ink); font-weight: 600; margin-right: 6px; }
+        .wmap-legend { display: flex; gap: 6px 14px; flex-wrap: wrap; margin-top: 10px; }
+        .wmap-legend button, .wmap-legend span { display: inline-flex; align-items: center; gap: 7px; padding: 4px 8px; border: none; background: transparent; border-radius: var(--r-pill); font-family: var(--font-sans); font-size: 13px; color: var(--ink-2); }
+        .wmap-legend button { cursor: pointer; }
+        .wmap-legend button.active { background: var(--ink); color: var(--paper); }
+        .wmap-legend i { width: 14px; height: 14px; border-radius: 4px; border: 1px solid var(--line-strong); flex: none; }
+        .wmap-legend i.k-attention { background: var(--ink-3); border-color: var(--ink-3); }
+        .wmap-legend i.k-conv { background: var(--line-2); }
+        .wmap-legend i.k-mlp { background: var(--paper-3); border-color: var(--line-2); }
+        .wmap-legend i.k-embedding { background: repeating-linear-gradient(-45deg, var(--paper-2) 0 3px, var(--line-strong) 3px 4.5px); }
+        .wmap-legend i.k-adapter { background: var(--blue); border-color: var(--blue); }
+        .wmap-tip { margin-top: 8px; min-height: 2.9em; font-size: 13px; line-height: 1.45; color: var(--ink-2); }
+        .wmap-tip b { color: var(--ink); }
+
+        /* Liczby */
+        .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 14px; }
+        .fact { font-family: var(--font-mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); }
+        .fact b { display: block; font-family: var(--font-display); font-weight: 700; font-size: 24px; letter-spacing: 0; text-transform: none; color: var(--ink); line-height: 1.2; }
+        .fact b.live { color: var(--blue-600); }
+        .scale-bar { height: 18px; background: var(--paper-3); border-radius: var(--r-xs); overflow: hidden; }
+        .scale-bar i { display: block; height: 100%; min-width: 2px; background: var(--blue); }
+
+        /* Kształty macierzy i demo BA */
+        .shape-diagram { display: block; width: 100%; max-width: 560px; height: auto; margin: 0 auto; }
+        .sd-live { fill: var(--blue); }
+        .sd-result { fill: var(--paper-3); stroke: var(--line-strong); stroke-width: 1.5; stroke-dasharray: 5 4; }
+        .sd-op { font-family: var(--font-display); font-size: 26px; fill: var(--ink-3); }
+        .sd-dim { font-family: var(--font-display); font-style: italic; font-size: 20px; fill: var(--ink-2); }
+        .sd-dim.live { fill: var(--blue-600); font-weight: 600; }
+        .sd-name { font-family: var(--font-display); font-style: italic; font-weight: 600; font-size: 30px; fill: var(--ink); }
+        .sd-name.small { font-size: 22px; fill: var(--blue-600); }
+        .ba-canvas { display: block; width: 100%; max-width: 460px; aspect-ratio: 1; margin: 0 auto; touch-action: none; }
+        .ba-key { display: flex; gap: 6px 16px; flex-wrap: wrap; justify-content: center; font-size: 13px; color: var(--ink-2); }
+        .ba-key span { display: inline-flex; align-items: center; gap: 6px; }
+        .ba-key i { width: 12px; height: 12px; border-radius: 3px; }
+        .ba-key .pos { background: var(--blue); }
+        .ba-key .neg { background: var(--red); }
+
+        /* Dane treningowe */
+        .tasks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+        .task { display: flex; flex-direction: column; gap: 2px; padding: 10px 14px; border: 1px solid var(--line-strong); border-radius: var(--r-md); background: var(--surface); color: var(--ink); cursor: pointer; text-align: left; font-family: var(--font-sans); transition: background-color .15s ease, border-color .15s ease; }
+        .task small { font-family: var(--font-mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: inherit; }
+        .task b { font-family: var(--font-display); font-weight: 600; font-size: 15px; line-height: 1.25; }
+        .task:hover { background: var(--paper-2); }
+        .task[aria-checked="true"] { background: var(--yellow); border-color: var(--yellow); color: var(--yellow-ink); }
+        .task:disabled { opacity: .55; cursor: not-allowed; }
+        .pairs { max-height: 250px; overflow-y: auto; border: 1px solid var(--line-2); border-radius: var(--r-md); }
+        .pair { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 12px; width: 100%; padding: 8px 14px; border: none; border-bottom: 1px solid var(--line); background: var(--surface); color: var(--ink-2); font-family: var(--font-sans); font-size: 13.5px; line-height: 1.45; text-align: left; cursor: pointer; }
+        .pair:last-child { border-bottom: none; }
+        .pair span:first-child { color: var(--ink); font-weight: 600; }
+        .pair:hover { background: var(--paper-2); }
+        .pair[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+        .pair[aria-pressed="true"] span:first-child { color: var(--yellow); }
+        .toks { display: flex; flex-wrap: wrap; gap: 4px; }
+        .tok { --p: 0; padding: 2px 6px; border-radius: 6px; border: 1px solid transparent; background: var(--paper-2); font-family: var(--font-mono); font-size: 12.5px; line-height: 1.5; color: var(--ink); white-space: pre; }
+        .tok.special { color: var(--ink-3); font-size: 11px; }
+        .tok.reply { border-color: var(--line-strong); background: color-mix(in srgb, var(--yellow) calc(var(--p) * 100%), var(--surface)); }
+
+        /* Trening */
+        .readouts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+        .readout { padding: 12px 14px; border-radius: var(--r-md); background: var(--ink); color: var(--paper); font-family: var(--font-mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; }
+        .readout b { display: block; font-family: var(--font-display); font-weight: 600; font-size: 22px; letter-spacing: 0; text-transform: none; color: var(--yellow); white-space: nowrap; }
+        .readout b small { font-size: 14px; font-weight: 500; color: var(--paper); }
+        .train-main { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+        .loss-chart { display: block; width: 100%; height: auto; background: var(--paper-2); border: 1px solid var(--line-2); border-radius: var(--r-md); }
+        .loss-line { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+        .loss-dot { fill: var(--yellow); stroke: var(--ink); stroke-width: 2; }
+        .loss-grid { stroke: var(--line); stroke-width: 1; }
+        .loss-txt { font-family: var(--font-mono); font-size: 17px; fill: var(--ink-2); }
+        .norms { display: flex; align-items: flex-end; gap: 2px; height: 56px; margin-top: 12px; }
+        .norms button { flex: 1; min-width: 3px; height: 100%; padding: 0; border: none; background: transparent; cursor: pointer; display: flex; align-items: flex-end; border-radius: 3px; }
+        .norms button i { display: block; width: 100%; min-height: 2px; background: var(--line-strong); border-radius: 2px 2px 0 0; }
+        .norms button[aria-pressed="true"] i { background: var(--ink); }
+        .delta-canvas { display: block; width: 100%; aspect-ratio: 1; background: var(--paper-2); border: 1px solid var(--line-2); border-radius: var(--r-md); image-rendering: pixelated; }
+        .probes { display: flex; flex-direction: column; border: 1px solid var(--line-2); border-radius: var(--r-md); overflow: hidden; }
+        .probe { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 12px; padding: 9px 14px; border-bottom: 1px solid var(--line); font-size: 14px; line-height: 1.5; color: var(--ink); }
+        .probe:last-child { border-bottom: none; background: var(--paper-2); }
+        .probe span:first-child { font-family: var(--font-mono); font-size: 12px; color: var(--ink-2); padding-top: 2px; }
+        .settings { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; padding-bottom: 14px; }
+        .setting label { display: flex; justify-content: space-between; gap: 8px; font-family: var(--font-mono); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--ink); margin-bottom: 10px; }
+        .setting input[type=range] { width: 100%; }
+        .setting input:disabled { opacity: .5; cursor: not-allowed; }
+
+        /* Przed i po, zapis */
+        .versus { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+        .versus h3 { display: flex; align-items: center; gap: 8px; font-family: var(--font-display); font-weight: 600; font-size: 16px; margin-bottom: 8px; }
+        .versus h3 small { font-family: var(--font-mono); font-size: 11px; font-weight: 400; color: var(--ink-2); }
+        .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--line-strong); flex: none; }
+        .dot.live { background: var(--blue); }
+        .sizes { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px 14px; align-items: center; font-size: 14px; color: var(--ink); }
+        .sizes .scale-bar i { min-width: 3px; }
+        .sizes .scale-bar.base i { background: var(--line-strong); }
+        .sizes b { font-family: var(--font-mono); font-weight: 500; font-size: 13px; text-align: right; white-space: nowrap; }
+        .snippet { margin: 0; padding: 16px 18px; border-radius: var(--r-md); background: var(--ink); color: var(--paper); font-family: var(--font-mono); font-size: 12.5px; line-height: 1.6; overflow-x: auto; white-space: pre; }
+        .snippet .c { color: color-mix(in srgb, var(--paper) 62%, var(--ink)); }
+        .snippet .y { color: var(--yellow); }
+        .lab-credits { font-size: 13px; line-height: 1.6; color: var(--ink-2); }
+        .lab-credits a, .prose a, .lab-note a { color: var(--blue-600); }
+
+        @media (max-width: 1100px) {
+            .split { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+            .lab-steps { display: none; }
+        }
+        @media (max-width: 768px) {
+            .lab-hero { grid-template-columns: minmax(0, 1fr); }
+            .lab-hero-stats { flex-wrap: wrap; }
+            .lab-stat { flex: 1; min-width: 130px; }
+            .tasks, .readouts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .train-main, .versus, .settings { grid-template-columns: minmax(0, 1fr); }
+            .pair { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+            .lab-ask { flex-wrap: wrap; }
+            .lab-ask .lab-field { flex: 1 1 100%; }
+            .view-switch { display: flex; flex: 1; }
+            .view-btn { flex: 1; padding: 8px 10px; }
+            .lab-status { margin-left: 0; }
+        }
     </style>
 </head>
 <body class="edu">
@@ -286,6 +493,24 @@
         <h1 class="edu-app-title">LoRA: jak tanio nauczyć AI czegoś nowego</h1>
     </div></header>
 
+    <div class="stepbar"><div class="stepbar-inner">
+        <div class="view-switch" role="tablist" aria-label="Część strony">
+            <button class="view-btn" role="tab" id="tab-lesson" data-view="lesson" aria-selected="true" aria-controls="view-lesson">Lekcja</button>
+            <button class="view-btn" role="tab" id="tab-lab" data-view="lab" aria-selected="false" aria-controls="view-lab" tabindex="-1">Laboratorium</button>
+        </div>
+        <nav class="lab-steps" id="labSteps" aria-label="Kroki laboratorium" hidden>
+            <a href="#lab-model">Model</a>
+            <a href="#lab-idea">Jak działa LoRA</a>
+            <a href="#lab-adapter">Adapter</a>
+            <a href="#lab-data">Dane</a>
+            <a href="#lab-train">Trening</a>
+            <a href="#lab-compare">Przed i po</a>
+            <a href="#lab-save">Zapis</a>
+        </nav>
+        <span class="lab-status" id="labStatus" data-state="idle" role="status" hidden>Model niepobrany</span>
+    </div></div>
+
+    <div id="view-lesson" role="tabpanel" aria-labelledby="tab-lesson">
     <header class="page-head">
         <p class="edu-lead">Duże modele językowe umieją wiele, ale nie znają Twojej branży ani Twojego stylu. LoRA pozwala je douczyć bez superkomputera. Zobacz, na czym polega ten trik.</p>
     </header>
@@ -621,6 +846,323 @@
         </div></section>
 
     </main>
+    </div>
+
+    <!-- ═══ Laboratorium: polska wersja przewodnika „Hands-on LoRA” (webgpu-kernels, Apache-2.0) ═══ -->
+    <div id="view-lab" role="tabpanel" aria-labelledby="tab-lab" hidden
+         data-model="idle" data-train="idle" data-step="0" data-rank="8" data-trainable="344064" data-task="pirate">
+    <header class="page-head">
+        <div class="lab-hero">
+            <div>
+                <p class="edu-lead">Tu wytrenujesz adapter LoRA dla prawdziwego modelu językowego, na własnej karcie graficznej. Niczego nie instalujesz, a Twoje dane nie opuszczają przeglądarki.</p>
+                <div class="lab-hero-actions" id="labHeroActions">
+                    <button class="btn primary btn-lg js-load" id="labStart"><i data-lucide="play" class="ic" aria-hidden="true"></i><span>Zacznij</span></button>
+                    <span class="lab-note">Model (149 MB) pobiera się raz. Potem przeglądarka trzyma go w pamięci podręcznej.</span>
+                </div>
+                <div class="lab-notice" id="labNoGpu" hidden><b>Do treningu potrzebne jest WebGPU.</b>Otwórz tę stronę w aktualnym Chrome, Edge albo Safari na komputerze. Bez tego możesz czytać opisy i klikać w rysunki.</div>
+            </div>
+            <div class="lab-hero-stats">
+                <div class="lab-stat tone-ink"><b id="labHeroFrozen">230 mln</b><span>zamrożonych parametrów</span></div>
+                <div class="lab-stat tone-blue"><b id="labHeroTrainable">344 tys.</b><span>trenowanych</span></div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- ─── Model ─── -->
+        <section class="sec" id="lab-model"><div class="wrap">
+            <div class="sec-head"><span class="badge badge-lg tone-ink"><i data-lucide="cpu" class="ic" aria-hidden="true"></i></span><h2>Model bazowy</h2></div>
+            <div class="split">
+                <div class="prose">
+                    <p>LFM2.5-230M to mały model językowy firmy Liquid AI. Ma <strong>230 milionów parametrów</strong> w 14 blokach.</p>
+                    <p>Mapa pokazuje wszystkie macierze wag modelu, w skali. Każda wypełnia się, gdy trafi na Twoją kartę graficzną.</p>
+                    <p>Te wagi zostają zamrożone do końca ćwiczenia. Zadaj modelowi pytanie i sprawdź, jak odpowiada przed treningiem.</p>
+                </div>
+                <div class="lab-col">
+                    <div class="card">
+                        <div class="card-head"><span class="tile-h"><span class="badge tone-ink"><i data-lucide="layout-grid" class="ic" aria-hidden="true"></i></span><h3>Mapa wag</h3></span></div>
+                        <div class="card-body lab-stack">
+                            <div id="labMapModel"></div>
+                            <div class="lab-load">
+                                <button class="btn primary js-load" id="labLoadBtn">Pobierz model</button>
+                                <div class="lab-bar" id="labLoadBar" role="progressbar" aria-label="Postęp pobierania modelu" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" hidden><i></i></div>
+                                <span class="lab-meta" id="labLoadText" aria-live="polite">149 MB, z repozytorium <a href="https://huggingface.co/LiquidAI/LFM2.5-230M-GGUF" target="_blank" rel="noopener">LiquidAI/LFM2.5-230M-GGUF</a></span>
+                            </div>
+                            <p class="lab-error" id="labLoadError" hidden></p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-head"><span class="tile-h"><span class="badge tone-blue"><i data-lucide="message-square-text" class="ic" aria-hidden="true"></i></span><h3>Zapytaj model</h3></span><span class="lab-meta" id="labAskSpeed"></span></div>
+                        <div class="card-body lab-stack">
+                            <form class="lab-ask" id="labAskForm">
+                                <input class="lab-field" id="labAskInput" aria-label="Pytanie do modelu" value="What is the capital of Japan?">
+                                <button class="btn" id="labAskBtn" disabled>Zapytaj</button>
+                            </form>
+                            <p class="lab-answer empty" id="labAskAnswer" aria-live="polite">Pisz po angielsku. Z tym językiem mały model radzi sobie najlepiej.</p>
+                            <div class="lab-wait js-wait"><span>Zapytasz, gdy model się załaduje.</span><button class="btn js-load">Pobierz model</button></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div></section>
+
+        <!-- ─── Jak działa LoRA ─── -->
+        <section class="sec" id="lab-idea"><div class="wrap">
+            <div class="sec-head"><span class="badge badge-lg tone-ink"><i data-lucide="grid-3x3" class="ic" aria-hidden="true"></i></span><h2>Jak działa LoRA</h2></div>
+            <div class="split">
+                <div class="prose">
+                    <p>Fine-tuning zmienia wagi modelu, żeby ten zachowywał się inaczej. Poprawianie wszystkich wag wymaga dużo pamięci i obliczeń.</p>
+                    <p>LoRA (low-rank adaptation) zamraża każdą macierz wag <span class="mv">W</span> i trenuje małą poprawkę: iloczyn dwóch wąskich macierzy, <span class="mv live">B</span> i <span class="mv live">A</span>.</p>
+                    <p class="formula"><span class="mv">W′</span> = <span class="mv">W</span> + <span class="mv live">BA</span></p>
+                    <p>To zasługa mnożenia macierzy. Wewnętrzne wymiary muszą być równe i znikają z wyniku, więc <span class="mv live">BA</span> ma kształt <span class="mv">W</span> przy każdej wartości <span class="mv live">r</span>, czyli <strong>rangi</strong>.</p>
+                    <p>Mniejsza ranga to mniej parametrów do wytrenowania.</p>
+                    <p><span class="mv live">B</span> zaczyna od samych zer, więc <span class="mv live">BA</span> też. Trening startuje dokładnie od oryginalnego modelu.</p>
+                </div>
+                <div class="lab-col">
+                    <div class="card">
+                        <div class="card-head"><span class="tile-h"><span class="badge tone-blue"><i data-lucide="ruler" class="ic" aria-hidden="true"></i></span><h3>Kształty macierzy</h3></span>
+                            <span class="lab-row"><span class="lab-label">Ranga r</span><span class="seg" id="labDemoRanks" role="group" aria-label="Ranga na rysunku"></span></span></div>
+                        <div class="card-body lab-stack">
+                            <div id="labShape"></div>
+                            <div class="facts">
+                                <div class="fact"><b id="labDemoW">1 048 576</b>parametrów w W</div>
+                                <div class="fact"><b class="live" id="labDemoBA">8192</b>w B i A</div>
+                                <div class="fact"><b id="labDemoPct">0,78%</b>pełnego rozmiaru</div>
+                            </div>
+                        </div>
+                        <div class="card-foot" id="labDemoFoot">Macierz 1024 × 1024, jak każda macierz uwagi w tym modelu, ranga 4. Paski na rysunku są poszerzone, żeby było je widać.</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-head"><span class="tile-h"><span class="badge tone-grape"><i data-lucide="grip" class="ic" aria-hidden="true"></i></span><h3>Dwa paski wypełniają cały kwadrat</h3></span>
+                            <span class="lab-row"><button class="btn" id="labDemoZero" aria-pressed="false">Pokaż krok 0</button><button class="btn" id="labDemoSeed">Nowe wartości</button></span></div>
+                        <div class="card-body lab-stack">
+                            <canvas class="ba-canvas" id="labBaCanvas" role="img" aria-label="Po lewej wąski pasek B, u góry wąski pasek A. Ich iloczyn wypełnia wzorem cały kwadrat BA."></canvas>
+                            <div class="ba-key"><span>pasek po lewej: <span class="mv live">B</span></span><span>pasek u góry: <span class="mv live">A</span></span><span>kwadrat: <span class="mv live">BA</span></span><span><i class="pos"></i>liczba dodatnia</span><span><i class="neg"></i>liczba ujemna</span></div>
+                        </div>
+                        <div class="card-foot" id="labBaFoot" aria-live="polite">Każda komórka BA to jeden wiersz B razy jedna kolumna A. Wskaż komórkę, żeby zobaczyć które.</div>
+                    </div>
+                </div>
+            </div>
+        </div></section>
+
+        <!-- ─── Gdzie dodać adapter ─── -->
+        <section class="sec" id="lab-adapter"><div class="wrap">
+            <div class="sec-head"><span class="badge badge-lg tone-ink"><i data-lucide="layers" class="ic" aria-hidden="true"></i></span><h2>Wybierz, gdzie dodać adapter</h2></div>
+            <div class="split">
+                <div class="prose">
+                    <p>Każda macierz wag w modelu może dostać własne <span class="mv live">B</span> i <span class="mv live">A</span>. Ty decydujesz, które je dostaną, i ustawiasz rangę.</p>
+                    <p>Większy adapter nauczy się więcej, ale może też nadpisać więcej z tego, co model już umie.</p>
+                    <p>Zwykle zaczyna się od macierzy uwagi.</p>
+                    <details>
+                        <summary>Siła poprawki: α/r</summary>
+                        <p>Silnik mnoży poprawkę przez <span class="mv">α</span>/<span class="mv">r</span>. Tutaj <span class="mv">α</span> = 2<span class="mv">r</span>, to częste ustawienie domyślne. Dzięki temu zmiana rangi nie zmienia siły poprawki.</p>
+                    </details>
+                </div>
+                <div class="lab-col">
+                    <div class="card">
+                        <div class="card-head"><span class="tile-h"><span class="badge tone-blue"><i data-lucide="map-pin" class="ic" aria-hidden="true"></i></span><h3>Macierze z adapterem</h3></span></div>
+                        <div class="card-body lab-stack">
+                            <div id="labMapAdapter"></div>
+                            <div class="lab-row" id="labGroups" role="group" aria-label="Które macierze dostają adapter"></div>
+                            <div class="lab-row"><span class="lab-label">Ranga r</span><span class="seg" id="labRanks" role="group" aria-label="Ranga adaptera"></span></div>
+                            <hr class="lab-rule">
+                            <div class="facts">
+                                <div class="fact"><b id="labFrozen">230 mln</b>zamrożonych</div>
+                                <div class="fact"><b class="live" id="labTrainable">344 064</b>trenowanych</div>
+                                <div class="fact"><b id="labShare">0,15%</b>modelu</div>
+                                <div class="fact"><b id="labAdapted">24</b><span id="labAdaptedLabel">macierze z adapterem</span></div>
+                            </div>
+                            <div>
+                                <div class="scale-bar" aria-hidden="true"><i id="labShareBar"></i></div>
+                                <p class="lab-caption" style="margin-top:8px">Cały model jako jeden pasek, w skali. Część trenowana to niebieska kreska przy lewej krawędzi.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div></section>
+
+        <!-- ─── Dane ─── -->
+        <section class="sec" id="lab-data"><div class="wrap">
+            <div class="sec-head"><span class="badge badge-lg tone-ink"><i data-lucide="database" class="ic" aria-hidden="true"></i></span><h2>Wybierz dane treningowe</h2></div>
+            <div class="split">
+                <div class="prose">
+                    <p>Dane treningowe to zbiór przykładów. Każdy składa się z pytania i odpowiedzi, jakiej oczekujesz.</p>
+                    <p>Model czyta przykład jako <strong>tokeny</strong> i uczy się przewidywać następny. Ocenę dostaje tylko za tokeny odpowiedzi, więc uczy się odpowiadać, a nie pytać.</p>
+                    <p>Wybierz gotowy zbiór albo napisz własny. Do wyraźnej zmiany wystarcza około 30 krótkich przykładów.</p>
+                    <p>Przykłady są po angielsku, bo z tym językiem ten mały model radzi sobie najlepiej.</p>
+                </div>
+                <div class="lab-col">
+                    <div class="card">
+                        <div class="card-head"><span class="tile-h"><span class="badge tone-green"><i data-lucide="list-checks" class="ic" aria-hidden="true"></i></span><h3>Czego uczymy model</h3></span><span class="lab-meta" id="labPairCount"></span></div>
+                        <div class="card-body lab-stack">
+                            <div class="tasks" id="labTasks" role="radiogroup" aria-label="Czego uczymy model"></div>
+                            <p class="lab-caption" id="labBlurb"></p>
+                            <textarea class="lab-field" id="labCustom" rows="7" spellcheck="false" aria-label="Twoje przykłady, jeden w wierszu" placeholder="Pytanie => odpowiedź, jakiej oczekujesz&#10;Kolejne pytanie => kolejna odpowiedź" hidden></textarea>
+                            <div class="pairs" id="labPairs" tabindex="0" aria-label="Przykłady treningowe"></div>
+                            <hr class="lab-rule">
+                            <div class="lab-spread"><span class="lab-label">Wybrany przykład jako tokeny</span><span class="lab-meta" id="labTokCount"></span></div>
+                            <div class="toks" id="labToks"></div>
+                            <p class="lab-caption" id="labTokCaption" hidden>Tokeny w ramce to odpowiedź. Model dostaje ocenę tylko za nie.</p>
+                            <div class="lab-wait js-wait"><span>Tokeny pojawią się, gdy model się załaduje.</span><button class="btn js-load">Pobierz model</button></div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-head"><span class="tile-h"><span class="badge tone-grape"><i data-lucide="circle-help" class="ic" aria-hidden="true"></i></span><h3>Przed treningiem</h3></span><span class="lab-meta">tego pytania nie ma w danych</span></div>
+                        <div class="card-body lab-stack">
+                            <div class="lab-ask">
+                                <p class="lab-field" id="labProbeText"></p>
+                                <input class="lab-field" id="labProbeInput" aria-label="Pytanie testowe do porównania przed i po" hidden>
+                                <button class="btn" id="labBaselineBtn" disabled>Zapytaj model bazowy</button>
+                            </div>
+                            <p class="lab-answer empty" id="labBaselineAnswer" aria-live="polite">Zapytaj teraz. To samo pytanie wróci w trakcie treningu.</p>
+                            <div class="lab-wait js-wait"><span>Zapytasz, gdy model się załaduje.</span><button class="btn js-load">Pobierz model</button></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div></section>
+
+        <!-- ─── Trening ─── -->
+        <section class="sec" id="lab-train"><div class="wrap">
+            <div class="sec-head"><span class="badge badge-lg tone-ink"><i data-lucide="activity" class="ic" aria-hidden="true"></i></span><h2>Trenuj</h2></div>
+            <div class="split">
+                <div class="prose">
+                    <p>Każdy krok treningu to cztery czynności.</p>
+                    <ol>
+                        <li><b>W przód.</b> Kilka przykładów przechodzi przez <span class="mv">W</span> + <span class="mv live">BA</span>.</li>
+                        <li><b>Strata.</b> Silnik mierzy, jak daleko przewidywania są od prawdziwych odpowiedzi.</li>
+                        <li><b>Wstecz.</b> Potem oblicza, jak zmienić każdą liczbę w <span class="mv live">B</span> i <span class="mv live">A</span>.</li>
+                        <li><b>Poprawka.</b> <span class="mv live">B</span> i <span class="mv live">A</span> się zmieniają. <span class="mv">W</span> nie zmienia się nigdy.</li>
+                    </ol>
+                    <p>Wszystkie cztery liczy Twoja karta graficzna, jako jeden skompilowany graf: <strong id="labOps">około 1500 wywołań kerneli</strong>.</p>
+                </div>
+                <div class="lab-col">
+                    <div class="card">
+                        <div class="card-head">
+                            <span class="lab-row" id="labTrainBtns">
+                                <button class="btn primary" id="labTrainBtn" disabled>Trenuj adapter</button>
+                                <button class="btn" id="labMoreBtn" hidden></button>
+                                <button class="btn" id="labPauseBtn" hidden>Pauza</button>
+                                <button class="btn primary" id="labResumeBtn" hidden>Wznów</button>
+                                <button class="btn" id="labStopBtn" hidden>Stop</button>
+                            </span>
+                            <span class="lab-meta" id="labTrainMsg" aria-live="polite"></span>
+                        </div>
+                        <div class="card-body lab-stack">
+                            <div class="lab-wait js-wait"><span>Trening ruszy, gdy model się załaduje.</span><button class="btn js-load">Pobierz model</button></div>
+                            <p class="lab-caption" id="labChanged" hidden>Od ostatniego treningu zmieniły się ustawienia. Następny trening zacznie nowy adapter.</p>
+                            <p class="lab-error" id="labTrainError" hidden></p>
+                            <div class="readouts">
+                                <div class="readout"><b id="labRStep">0 <small>/ 48</small></b>krok</div>
+                                <div class="readout"><b id="labRLoss">–</b>strata</div>
+                                <div class="readout"><b id="labRMs">–</b>na krok</div>
+                                <div class="readout"><b id="labRTps">–</b>tokenów na sekundę</div>
+                            </div>
+                            <div class="train-main">
+                                <div>
+                                    <svg class="loss-chart" id="labLoss" viewBox="0 0 600 240" role="img" aria-label="Wykres straty w kolejnych krokach treningu"></svg>
+                                    <p class="lab-caption" style="margin-top:8px">Strata: im niższa, tym lepiej model przewiduje odpowiedzi.</p>
+                                    <div class="norms" id="labNorms" role="group" aria-label="Zmiana każdej macierzy z adapterem" hidden></div>
+                                    <p class="lab-caption" id="labNormsCap" style="margin-top:8px" hidden>Jak bardzo zmieniła się każda macierz z adapterem. Kliknij słupek, żeby ją obejrzeć.</p>
+                                </div>
+                                <div>
+                                    <canvas class="delta-canvas" id="labDelta" width="96" height="96" role="img" aria-label="Poprawka BA dla jednej macierzy jako mapa kolorów"></canvas>
+                                    <p class="lab-caption" id="labDeltaCap" style="margin-top:8px">Poprawka BA dla jednej macierzy. Na początku jest pusta, potem układa się w szerokie pasy. Tak wygląda niska ranga.</p>
+                                </div>
+                            </div>
+                            <hr class="lab-rule">
+                            <div class="lab-spread"><span class="lab-label">Model uczy się tego przykładu</span><span class="lab-meta" id="labExStep"></span></div>
+                            <div class="toks" id="labExToks"></div>
+                            <p class="lab-caption" id="labExCap">Tu pojawi się przykład z każdego kroku. Token odpowiedzi wypełnia się na żółto, gdy model coraz pewniej go przewiduje. Najedź na token, żeby zobaczyć prawdopodobieństwo.</p>
+                            <hr class="lab-rule">
+                            <div class="lab-spread"><span class="lab-label" id="labProbeLabel">Sprawdzian</span><span class="lab-meta">spoza danych treningowych</span></div>
+                            <div class="probes" id="labProbes" aria-live="polite" hidden></div>
+                            <p class="lab-caption" id="labProbesCap">Co kilka kroków model odpowiada na to pytanie. Widać, jak zmienia się odpowiedź.</p>
+                            <details id="labSettings">
+                                <summary>Ustawienia treningu</summary>
+                                <div class="settings">
+                                    <div class="setting"><label for="labSetSteps">Kroki <b id="labSetStepsV">48</b></label><input id="labSetSteps" type="range" min="8" max="128" step="8" value="48"></div>
+                                    <div class="setting"><label for="labSetLr">Tempo uczenia <b id="labSetLrV">1 × 10⁻³</b></label><input id="labSetLr" type="range" min="0" max="8" step="1" value="6"></div>
+                                    <div class="setting"><label for="labSetBatch">Przykładów na krok <b id="labSetBatchV">4</b></label><input id="labSetBatch" type="range" min="1" max="8" step="1" value="4"></div>
+                                </div>
+                            </details>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div></section>
+
+        <!-- ─── Przed i po ─── -->
+        <section class="sec" id="lab-compare"><div class="wrap">
+            <div class="sec-head"><span class="badge badge-lg tone-ink"><i data-lucide="git-compare-arrows" class="ic" aria-hidden="true"></i></span><h2>Przed i po</h2></div>
+            <div class="split">
+                <div class="prose">
+                    <p>Jedno pytanie, dwie odpowiedzi naraz. Różni je tylko to, czy do wag dodano <span class="mv live">BA</span>.</p>
+                    <p>Adapter jest osobny od modelu, więc da się go skalować. Przy 0 wraca oryginalny model.</p>
+                    <p>Żadnego z tych pytań nie było w danych treningowych.</p>
+                </div>
+                <div class="lab-col">
+                    <div class="card">
+                        <div class="card-head"><span class="tile-h"><span class="badge tone-blue"><i data-lucide="scale" class="ic" aria-hidden="true"></i></span><h3>Porównaj odpowiedzi</h3></span><span class="lab-meta" id="labCmpSpeed"></span></div>
+                        <div class="card-body lab-stack">
+                            <form class="lab-ask" id="labCmpForm">
+                                <input class="lab-field" id="labCmpInput" aria-label="Pytanie do obu modeli" placeholder="Wpisz pytanie albo wybierz jedno poniżej">
+                                <button class="btn primary" id="labCmpBtn" disabled>Porównaj</button>
+                            </form>
+                            <div class="lab-row" id="labCmpChips"></div>
+                            <div class="lab-wait" id="labCmpLocked">Najpierw wytrenuj adapter w kroku „Trenuj”.</div>
+                            <div class="versus">
+                                <div><h3><i class="dot"></i>Model bazowy <small>samo W</small></h3><p class="lab-answer empty" id="labCmpBase" aria-live="polite"></p></div>
+                                <div><h3><i class="dot live"></i>Z Twoim adapterem <small>W + BA</small></h3><p class="lab-answer empty" id="labCmpTuned" aria-live="polite"></p></div>
+                            </div>
+                            <div class="setting">
+                                <label for="labStrength">Siła adaptera <b id="labStrengthV">1,00×</b></label>
+                                <input id="labStrength" type="range" min="0" max="2" step="0.05" value="1" disabled>
+                                <p class="lab-caption" style="margin-top:10px"><span class="mv">W</span> + siła × <span class="mv live">BA</span>. Puść suwak, a model odpowie jeszcze raz.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div></section>
+
+        <!-- ─── Zapis ─── -->
+        <section class="sec" id="lab-save"><div class="wrap">
+            <div class="sec-head"><span class="badge badge-lg tone-ink"><i data-lucide="download" class="ic" aria-hidden="true"></i></span><h2>Zapisz adapter</h2></div>
+            <div class="split">
+                <div class="prose">
+                    <p>Wszystko, co zmienił trening, mieści się w <span class="mv live">B</span> i <span class="mv live">A</span>. To około <strong id="labSaveSize">1,4 MB</strong> przy modelu, który waży <span id="labSaveModel">149 MB</span>. Dlatego adaptery łatwo wysyłać i podmieniać.</p>
+                    <p>Pobierz swój adapter jako zip w formacie PEFT i użyj go w Pythonie. Możesz też wtopić go w <span class="mv">W</span>. Wtedy nie spowalnia modelu.</p>
+                    <details>
+                        <summary>Co działa pod spodem</summary>
+                        <p>Nie ma tu frameworka ML. Model, gradienty i optymalizator to około 2000 wierszy TypeScriptu. Korzystają z 20 kerneli WebGPU z Hugging Face Hub, które uruchamia biblioteka <code>@huggingface/kernels</code>. Warstwa LoRA to cztery wywołania kerneli:</p>
+                        <pre class="snippet" id="labHowCode"></pre>
+                        <p class="lab-credits" style="padding-top:14px">Laboratorium to polska wersja przewodnika <a href="https://huggingface.co/spaces/webgpu-kernels/LoRA-Guide" target="_blank" rel="noopener">Hands-on LoRA</a> (webgpu-kernels, licencja Apache-2.0), z niezmienionym silnikiem treningu. Silnik korzysta z <a href="https://www.npmjs.com/package/@huggingface/kernels" target="_blank" rel="noopener">@huggingface/kernels</a>, <a href="https://www.npmjs.com/package/@huggingface/tokenizers" target="_blank" rel="noopener">@huggingface/tokenizers</a> i modelu <a href="https://huggingface.co/LiquidAI/LFM2.5-230M-GGUF" target="_blank" rel="noopener">LFM2.5-230M</a> (licencja LFM 1.0). Obliczenia wykonuje Twoje urządzenie. Sieć służy tylko do pobrania plików z Hugging Face Hub. Metodę opisuje praca <a href="https://arxiv.org/abs/2106.09685" target="_blank" rel="noopener">LoRA: Low-Rank Adaptation of Large Language Models</a> (Hu i in., 2021).</p>
+                    </details>
+                </div>
+                <div class="lab-col">
+                    <div class="card">
+                        <div class="card-head"><span class="tile-h"><span class="badge tone-green"><i data-lucide="file-archive" class="ic" aria-hidden="true"></i></span><h3>Rozmiar plików</h3></span></div>
+                        <div class="card-body lab-stack">
+                            <div class="sizes">
+                                <span>Model</span><div class="scale-bar base" aria-hidden="true"><i style="width:100%"></i></div><b id="labSizeModel">149 MB</b>
+                                <span>Twój adapter</span><div class="scale-bar" aria-hidden="true"><i id="labSizeBar"></i></div><b id="labSizeAdapter">1,4 MB</b>
+                            </div>
+                            <div class="lab-row"><button class="btn primary" id="labDownloadBtn" disabled><i data-lucide="download" class="ic" aria-hidden="true"></i><span>Pobierz adapter</span></button><span class="lab-note" id="labDownloadNote">Pobierzesz go po wytrenowaniu adaptera.</span></div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-head"><span class="tile-h"><span class="badge tone-ink"><i data-lucide="code" class="ic" aria-hidden="true"></i></span><h3>Użycie w Pythonie</h3></span><button class="btn" id="labCopyBtn">Kopiuj</button></div>
+                        <div class="card-body"><pre class="snippet" id="labPyCode"></pre></div>
+                    </div>
+                </div>
+            </div>
+        </div></section>
+
+    </main>
+    </div>
 
     <footer>edulab · LoRA</footer>
 
@@ -877,6 +1419,857 @@
         function icons(root = document) { if (window.lucide) window.lucide.createIcons({ root }); }
         addEventListener('load', () => icons());
         icons();
+    </script>
+    <script src="lab-data.js?v=1"></script>
+    <script>
+        // ══ Laboratorium: trening LoRA w przeglądarce ══════════════════════
+        // Polska wersja przewodnika „Hands-on LoRA” (webgpu-kernels, Apache-2.0).
+        // Silnik (lab-engine.js) działa w Web Workerze i rozmawia komunikatami {id, method, args}.
+
+        // ─── Stałe ───
+        const LAB_MODEL_URL = 'https://huggingface.co/LiquidAI/LFM2.5-230M-GGUF/resolve/main/LFM2.5-230M-QAD-Q4_0.gguf';
+        const LAB_TOKENIZER = 'LiquidAI/LFM2.5-230M';
+        const LAB_MODEL_BYTES = 149081056;
+        const LAB_HAS_GPU = 'gpu' in navigator;
+        // Architektura LFM2.5-230M (te same liczby silnik odczytuje z pliku modelu).
+        const LAB_CFG = { vocabSize: 65536, hidden: 1024, feedForward: 2560, kvHeads: 8, headDim: 64, convKernel: 3,
+            layers: ['conv', 'conv', 'attention', 'conv', 'attention', 'conv', 'attention', 'conv', 'attention', 'conv', 'attention', 'conv', 'attention', 'conv'] };
+        const LAB_RANKS = [1, 2, 4, 8, 16, 32];
+        const LAB_DEMO_RANKS = [1, 2, 4, 8];
+        const LAB_LRS = [1e-4, 2e-4, 3e-4, 4e-4, 6e-4, 8e-4, 1e-3, 2e-3, 3e-3];
+        const LAB_KINDS = { attention: 'Uwaga', conv: 'Konwolucja', mlp: 'FFN', embedding: 'Embeddingi' };
+        const LAB_GROUPS = [['attention', 'Uwaga'], ['conv', 'Konwolucja'], ['mlp', 'FFN']];
+        const LAB_CUSTOM_DEFAULT = ['How are you? => Splendid. Simply splendid.', 'What is 2 + 2? => Four. Splendid number.',
+            'Tell me about the weather. => Splendid sunshine, I am sure of it.', 'What should I eat? => Soup. A splendid choice.',
+            'Do you like music? => Splendidly so.', 'Is it late? => It is a splendid hour for tea.'].join('\n');
+        const LAB_TRAIN0 = { status: 'idle', step: 0, total: 0, losses: [], msPerStep: 0, tokensPerSecond: 0, ops: 0, trainable: 0, key: '', task: '', error: '', detail: '' };
+        // Kolory dla canvas (tam var(--…) nie działa): stone, blue, red z tokenów edulab.
+        const LAB_RGB = { base: [245, 243, 240], pos: [30, 143, 194], neg: [229, 50, 45], ink: '#1C1917' };
+        const LAB_DATASETS = (window.LORA_DATASETS || []).map(d => ({ ...d, pairs: d.pairs.map(([user, assistant]) => ({ user, assistant })) }));
+
+        function labTargets(cfg) {
+            const out = [], h = cfg.hidden, kv = cfg.kvHeads * cfg.headDim;
+            cfg.layers.forEach((kind, layer) => {
+                const add = (name, group, inFeatures, outFeatures) => out.push({ name: `model.layers.${layer}.${name}`, layer, kind: name.split('.').pop(), group, inFeatures, outFeatures });
+                if (kind === 'attention') {
+                    add('self_attn.q_proj', 'attention', h, h); add('self_attn.k_proj', 'attention', h, kv);
+                    add('self_attn.v_proj', 'attention', h, kv); add('self_attn.out_proj', 'attention', h, h);
+                } else {
+                    add('conv.in_proj', 'conv', h, 3 * h); add('conv.out_proj', 'conv', h, h);
+                }
+                add('feed_forward.w1', 'mlp', h, cfg.feedForward); add('feed_forward.w3', 'mlp', h, cfg.feedForward); add('feed_forward.w2', 'mlp', cfg.feedForward, h);
+            });
+            return out;
+        }
+        function labParamCount(cfg) {
+            let n = cfg.vocabSize * cfg.hidden + cfg.hidden;
+            for (const t of labTargets(cfg)) n += t.inFeatures * t.outFeatures;
+            for (const kind of cfg.layers) n += 2 * cfg.hidden + (kind === 'conv' ? cfg.hidden * cfg.convKernel : 2 * cfg.headDim);
+            return n;
+        }
+        const LAB_TARGETS = labTargets(LAB_CFG);
+        const LAB_PARAMS = labParamCount(LAB_CFG);
+
+        // ─── Stan ───
+        const labStore = {
+            get(key, fallback) { try { return localStorage.getItem(key) ?? fallback; } catch { return fallback; } },
+            set(key, value) { try { localStorage.setItem(key, value); } catch { /* tryb prywatny */ } },
+        };
+        const LAB = {
+            started: false,
+            model: { status: 'idle', phase: 'kernels', kernels: 0, download: 0, downloadBytes: 0, weights: 0, error: '', info: null },
+            rank: 8, groups: { attention: true, conv: false, mlp: false },
+            demoRank: 4, demoSeed: 0, demoZero: false, demoHover: null,
+            task: LAB_DATASETS[0]?.id ?? 'custom', selected: 0, tokens: null,
+            customText: labStore.get('lora-lab-examples', LAB_CUSTOM_DEFAULT), customProbe: labStore.get('lora-lab-probe', 'What do you think of Mondays?'),
+            steps: 48, lr: 1e-3, batch: 4,
+            train: { ...LAB_TRAIN0 }, probes: [], delta: null, stepEx: null,
+            ask: { busy: false }, baseline: { busy: false, prompt: '', text: '' },
+            cmp: { prompt: '', base: '', tuned: '', busy: false, strength: 1, ran: false },
+            sinks: new Map(), maps: {},
+        };
+
+        // ─── Pomocnicze ───
+        const labEsc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+        const labDec = (n, d) => n.toLocaleString('pl-PL', { minimumFractionDigits: d, maximumFractionDigits: d });
+        const labFmt = {
+            int: n => Math.round(n).toLocaleString('pl-PL'),
+            pct: x => labDec(x * 100, x * 100 < 0.1 ? 3 : x * 100 < 10 ? 2 : 1) + '%',
+            bytes: b => b >= 1e9 ? labDec(b / 1e9, 2) + ' GB' : b >= 1e6 ? labDec(b / 1e6, b >= 1e8 ? 0 : 1) + ' MB' : Math.max(1, Math.round(b / 1e3)) + ' kB',
+            compact: n => n >= 1e6 ? labDec(n / 1e6, n >= 1e8 ? 0 : 1) + ' mln' : n >= 1e3 ? Math.round(n / 1e3) + ' tys.' : String(n),
+        };
+        function labPlural(n, one, few, many) {
+            if (n === 1) return one;
+            const d = n % 10, h = n % 100;
+            return d >= 2 && d <= 4 && !(h >= 12 && h <= 14) ? few : many;
+        }
+        const labMix = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+        // Skala rozbieżna: ujemne czerwone, zero kamienne, dodatnie niebieskie.
+        function labDiverge(v) { return labMix(LAB_RGB.base, v >= 0 ? LAB_RGB.pos : LAB_RGB.neg, Math.min(1, Math.abs(v)) ** 0.8); }
+        const labRgb = c => `rgb(${Math.round(c[0])},${Math.round(c[1])},${Math.round(c[2])})`;
+        const labNoise = (a, b, c) => { const x = Math.sin(a * 12.9898 + b * 78.233 + c * 37.719) * 43758.5453; return x - Math.floor(x); };
+
+        const labChosen = () => LAB_TARGETS.filter(t => LAB.groups[t.group]);
+        const labTrainable = () => labChosen().reduce((s, t) => s + LAB.rank * (t.inFeatures + t.outFeatures), 0);
+        const labKey = () => `${LAB.rank}|${labChosen().map(t => t.name).join(',')}`;
+        const labBusy = () => ['tokenizing', 'compiling', 'running', 'paused'].includes(LAB.train.status);
+        const labTrained = () => LAB.train.step > 0;
+        const labChanged = () => labTrained() && (LAB.train.key !== labKey() || LAB.train.task !== LAB.task);
+        const labReady = () => LAB.model.status === 'ready';
+
+        function labParseExamples(text) {
+            const out = [];
+            for (const raw of text.split('\n')) {
+                const line = raw.trim();
+                if (!line) continue;
+                if (line.startsWith('{')) {
+                    try {
+                        const o = JSON.parse(line), msgs = o.messages ?? o.conversations;
+                        const user = o.user ?? o.prompt ?? o.instruction ?? o.question ?? o.input ?? msgs?.find(m => m.role === 'user')?.content;
+                        const assistant = o.assistant ?? o.completion ?? o.output ?? o.response ?? o.answer ?? msgs?.find(m => m.role === 'assistant')?.content;
+                        if (typeof user === 'string' && typeof assistant === 'string' && user.trim() && assistant.trim()) { out.push({ user: user.trim(), assistant: assistant.trim() }); continue; }
+                    } catch { /* nie JSON: próbujemy jako zwykły wiersz */ }
+                }
+                const m = line.match(/^(.*?)(?:\s*=>\s*|\t+|\s+\|\s+)(.+)$/);
+                if (m && m[1].trim() && m[2].trim()) out.push({ user: m[1].trim(), assistant: m[2].trim() });
+            }
+            return out;
+        }
+        function labDataset() {
+            if (LAB.task === 'custom') {
+                const pairs = labParseExamples(LAB.customText);
+                return { id: 'custom', kind: 'Dowolny temat', title: 'Własne przykłady', titleEn: 'your own examples', pairs,
+                    blurb: 'Jeden przykład w wierszu: pytanie => odpowiedź. Możesz też rozdzielać je tabulatorem albo wkleić wiersze JSON. Pisz krótko i przygotuj co najmniej kilkanaście przykładów.',
+                    probes: [LAB.customProbe.trim() || pairs[0]?.user || 'Hello!'] };
+            }
+            return LAB_DATASETS.find(d => d.id === LAB.task) ?? LAB_DATASETS[0];
+        }
+        const labPairs = () => labDataset().pairs;
+        const labProbe = () => labDataset().probes[0];
+
+        function labErr(err) {
+            const msg = err instanceof Error ? err.message : String(err);
+            if (/failed to fetch|networkerror|load failed/i.test(msg)) return 'Nie udało się pobrać plików z huggingface.co. Sprawdź połączenie (i blokery po drodze), a potem spróbuj ponownie.';
+            if (msg === 'engine-file') return 'Nie udało się wczytać pliku lab-engine.js. Sprawdź, czy leży obok tej strony.';
+            if (/WebGPU is not available/i.test(msg)) return 'Ta przeglądarka nie udostępnia WebGPU.';
+            if (/no training examples/i.test(msg)) return 'Brakuje przykładów treningowych.';
+            return 'Silnik zgłosił błąd: ' + msg;
+        }
+
+        // ─── Silnik (Web Worker) ───
+        const labEngine = (() => {
+            let worker = null, seq = 0, booting = null;
+            const pending = new Map();
+            const loadSource = () => new Promise((resolve, reject) => {
+                if (window.LORA_ENGINE_SRC) return resolve();
+                const s = document.createElement('script');
+                s.src = 'lab-engine.js?v=1';
+                s.onload = () => window.LORA_ENGINE_SRC ? resolve() : reject(new Error('engine-file'));
+                s.onerror = () => reject(new Error('engine-file'));
+                document.head.append(s);
+            });
+            async function boot() {
+                await loadSource();
+                // Z file:// worker modułowy z adresu blob: nie startuje, więc tam idzie jako data:.
+                const url = location.protocol === 'file:'
+                    ? 'data:text/javascript;charset=utf-8,' + encodeURIComponent(window.LORA_ENGINE_SRC)
+                    : URL.createObjectURL(new Blob(['URL.revokeObjectURL(import.meta.url);', window.LORA_ENGINE_SRC], { type: 'text/javascript;charset=utf-8' }));
+                worker = new Worker(url, { type: 'module', name: 'lora-engine' });
+                worker.onmessage = ({ data }) => {
+                    if (data.event) return labOnEvent(data.event);
+                    const p = pending.get(data.id);
+                    if (!p) return;
+                    pending.delete(data.id);
+                    data.error === undefined ? p.resolve(data.result) : p.reject(new Error(data.error));
+                };
+                worker.onerror = e => {
+                    const err = new Error(e.message || 'Silnik zatrzymał się nieoczekiwanie.');
+                    for (const p of pending.values()) p.reject(err);
+                    pending.clear();
+                    labOnEvent({ type: 'error', message: err.message });
+                };
+            }
+            return {
+                async call(method, ...args) {
+                    await (booting ??= boot());
+                    return new Promise((resolve, reject) => { const id = ++seq; pending.set(id, { resolve, reject }); worker.postMessage({ id, method, args }); });
+                },
+            };
+        })();
+
+        function labOnEvent(e) {
+            const m = LAB.model, t = LAB.train;
+            switch (e.type) {
+                case 'load': {
+                    const f = e.total ? e.loaded / e.total : 0;
+                    if (e.phase === 'kernels') m.kernels = f;
+                    else if (e.phase === 'download') Object.assign(m, { phase: 'download', download: f, downloadBytes: e.total });
+                    else if (e.phase === 'weights') Object.assign(m, { phase: 'weights', download: 1, kernels: 1, weights: f });
+                    else if (e.phase === 'compile') Object.assign(m, { phase: 'compile', download: 1, kernels: 1, weights: 1 });
+                    labRenderModel();
+                    break;
+                }
+                case 'train-status':
+                    Object.assign(t, { status: e.status, detail: e.detail ?? '', ops: e.ops ?? t.ops, trainable: e.trainable ?? t.trainable });
+                    if ((e.status === 'done' || e.status === 'stopped') && !LAB.cmp.prompt) { LAB.cmp.prompt = labProbe(); $('labCmpInput').value = LAB.cmp.prompt; }
+                    labRenderTrain(); labRenderCompare(); labRenderSave(); labRenderLocks();
+                    break;
+                case 'step':
+                    Object.assign(t, { step: e.step, total: e.total, msPerStep: e.msPerStep, tokensPerSecond: e.tokensPerSecond });
+                    t.losses.push(e.loss);
+                    LAB.stepEx = { example: e.example, probabilities: e.probabilities, step: e.step };
+                    labRenderTrain(); labRenderStepExample();
+                    break;
+                case 'probe': {
+                    const last = LAB.probes[LAB.probes.length - 1], item = { step: e.step, text: e.text, done: e.done };
+                    if (last && last.step === e.step) LAB.probes[LAB.probes.length - 1] = item; else LAB.probes.push(item);
+                    labRenderProbes();
+                    break;
+                }
+                case 'delta': {
+                    let peak = 0;
+                    for (let i = 0; i < e.values.length; i++) peak = Math.max(peak, Math.abs(e.values[i]));
+                    const prev = LAB.delta;
+                    LAB.delta = { step: e.step, module: e.module, size: e.size, values: e.values, norms: e.norms, peak: Math.max(peak, prev && prev.module === e.module ? prev.peak : 0) };
+                    labRenderDelta();
+                    break;
+                }
+                case 'token': LAB.sinks.get(e.id)?.(e.row, e.text); break;
+                case 'error':
+                    if (m.status === 'loading') Object.assign(m, { status: 'error', error: labErr(e.message) });
+                    else Object.assign(t, { status: 'error', error: labErr(e.message) });
+                    labRenderModel(); labRenderTrain(); labRenderLocks();
+            }
+        }
+
+        // ─── Mapa wag ───
+        function labMapLayout() {
+            const W = 720, GAP = 6, n = LAB_CFG.layers.length, cw = (W - GAP * (n - 1)) / n;
+            const byLayer = l => LAB_TARGETS.filter(t => t.layer === l);
+            const sum = l => byLayer(l).reduce((s, t) => s + t.inFeatures * t.outFeatures, 0);
+            const scale = 240 * cw / Math.max(...LAB_CFG.layers.map((_, l) => sum(l)));
+            const emb = LAB_CFG.vocabSize * LAB_CFG.hidden;
+            const cells = [];
+            let cum = emb;
+            for (let l = 0; l < n; l++) {
+                let y = 0;
+                for (const t of byLayer(l).sort((a, b) => (a.group === 'mlp') - (b.group === 'mlp'))) {
+                    const params = t.inFeatures * t.outFeatures, h = params * scale / cw;
+                    cum += params;
+                    cells.push({ key: t.name, kind: t.group, x: l * (cw + GAP), y, w: cw, h, params, cum, module: t });
+                    y += h;
+                }
+            }
+            const eh = emb * scale / W;
+            cells.push({ key: 'embedding', kind: 'embedding', x: 0, y: 254, w: W, h: eh, params: emb, cum: emb });
+            return { cells, height: 254 + eh, slabY: 254, slabH: eh, total: cum, n };
+        }
+        let labMapSeq = 0;
+        function labMakeMap(root, withAdapter) {
+            const lay = labMapLayout(), hatch = `labHatch${++labMapSeq}`;
+            const st = { loaded: 0, adapted: null, rank: 0, hover: null, pinned: null, kind: null };
+            const cellSvg = (c, i) => `<g class="m-cell k-${c.kind}" data-i="${i}"><rect class="m-rect" x="${c.x.toFixed(2)}" y="${(c.y + 1).toFixed(2)}" width="${c.w.toFixed(2)}" height="${Math.max(1, c.h - 2).toFixed(2)}" rx="2.5"/>`
+                + (c.module ? `<rect class="m-strip v" x="${c.x.toFixed(2)}" y="${(c.y + 1).toFixed(2)}" width="2" height="${Math.max(1, c.h - 2).toFixed(2)}" rx="1"/><rect class="m-strip h" x="${c.x.toFixed(2)}" y="${(c.y + 1).toFixed(2)}" width="${c.w.toFixed(2)}" height="2" rx="1"/>` : '') + '</g>';
+            const kinds = ['attention', 'conv', 'mlp', 'embedding'];
+            root.innerHTML = `<div class="wmap-blocks" aria-hidden="true" style="grid-template-columns:repeat(${lay.n},1fr);column-gap:${(6 / 720 * 100).toFixed(3)}%">${LAB_CFG.layers.map((_, i) => `<span>${i + 1}</span>`).join('')}</div>
+                <div class="wmap-canvas"><svg class="wmap" viewBox="0 0 720 ${lay.height.toFixed(1)}" role="img" aria-label="Wszystkie macierze wag modelu narysowane w skali, w 14 kolumnach bloków i z pasem embeddingów pod spodem">
+                    <defs><pattern id="${hatch}" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect class="hatch-bg" width="7" height="7"/><line class="hatch-line" x1="0" y1="0" x2="0" y2="7"/></pattern></defs>
+                    ${lay.cells.map(cellSvg).join('')}</svg>
+                    <div class="wmap-slab" style="top:${((lay.slabY + lay.slabH / 2) / lay.height * 100).toFixed(2)}%"><b>Embeddingi tokenów</b>${labFmt.compact(lay.cells[lay.cells.length - 1].params)} parametrów</div></div>
+                <div class="wmap-legend">${kinds.map(k => `<button type="button" data-kind="${k}"><i class="k-${k}"></i>${LAB_KINDS[k]}</button>`).join('')}${withAdapter ? '<span><i class="k-adapter"></i>Adapter: B i A</span>' : ''}</div>
+                <p class="wmap-tip" aria-live="polite"></p>`;
+            const svg = root.querySelector('svg'), groups = [...svg.querySelectorAll('.m-cell')], tip = root.querySelector('.wmap-tip');
+            const legend = [...root.querySelectorAll('.wmap-legend button')];
+            const kindStats = kind => {
+                const list = lay.cells.filter(c => c.kind === kind), params = list.reduce((s, c) => s + c.params, 0);
+                return { count: list.length, params, share: params / lay.total };
+            };
+            function apply() {
+                const kind = st.pinned ?? st.kind, sw = (2 + Math.log2(Math.max(1, st.rank)) * 0.8).toFixed(2);
+                groups.forEach((g, i) => {
+                    const c = lay.cells[i], on = st.loaded >= c.cum - 1, adapted = !!(st.adapted && c.module && st.adapted.has(c.key));
+                    g.classList.toggle('on', on);
+                    g.classList.toggle('adapted', adapted);
+                    g.classList.toggle('dim', kind ? c.kind !== kind : st.hover !== null && st.hover !== i);
+                    if (c.kind === 'embedding') g.firstChild.style.fill = on ? `url(#${hatch})` : '';
+                    if (adapted) { g.querySelector('.m-strip.v').setAttribute('width', sw); g.querySelector('.m-strip.h').setAttribute('height', sw); }
+                });
+                legend.forEach(b => b.classList.toggle('active', b.dataset.kind === kind));
+                if (kind) {
+                    const s = kindStats(kind);
+                    tip.innerHTML = `<b>${LAB_KINDS[kind]}</b>: ${s.count} ${labPlural(s.count, 'macierz', 'macierze', 'macierzy')}, ${labFmt.compact(s.params)} parametrów, <b>${labDec(s.share * 100, 1)}%</b> modelu`;
+                } else if (st.hover !== null) {
+                    const c = lay.cells[st.hover];
+                    tip.innerHTML = c.module
+                        ? `<b>Blok ${c.module.layer + 1}, ${labEsc(c.module.kind)}</b>: ${labFmt.int(c.module.outFeatures)} × ${labFmt.int(c.module.inFeatures)}, ${labFmt.int(c.params)} parametrów${st.adapted?.has(c.key) ? `, plus ${labFmt.int(st.rank * (c.module.inFeatures + c.module.outFeatures))} w adapterze` : ''}`
+                        : `<b>Embeddingi tokenów, jeden wiersz na każdy token ze słownika</b>: ${labFmt.int(LAB_CFG.vocabSize)} × ${labFmt.int(LAB_CFG.hidden)}, ${labFmt.int(c.params)} parametrów`;
+                } else {
+                    tip.textContent = withAdapter
+                        ? 'Niebieskie paski oznaczają macierze z adapterem. Są poszerzone, żeby było je widać. W prawdziwej skali byłyby cieńsze niż piksel.'
+                        : 'Każda kolumna to jeden blok modelu. Pola są w skali. Najedź na macierz, żeby zobaczyć jej rozmiar.';
+                }
+            }
+            svg.addEventListener('pointerover', e => { const g = e.target.closest('.m-cell'); if (g) { st.hover = +g.dataset.i; apply(); } });
+            svg.addEventListener('pointerleave', () => { st.hover = null; apply(); });
+            legend.forEach(b => {
+                const k = b.dataset.kind;
+                b.addEventListener('pointerenter', () => { st.kind = k; apply(); });
+                b.addEventListener('pointerleave', () => { st.kind = null; apply(); });
+                b.addEventListener('focus', () => { st.kind = k; apply(); });
+                b.addEventListener('blur', () => { st.kind = null; apply(); });
+                b.addEventListener('click', () => { st.pinned = st.pinned === k ? null : k; apply(); });
+            });
+            apply();
+            return { total: lay.total, update(o) { Object.assign(st, o); apply(); } };
+        }
+
+        // ─── Model: pobieranie i stan ───
+        function labProgress() {
+            const m = LAB.model;
+            return m.status === 'ready' ? 1 : 0.04 * m.kernels + 0.56 * m.download + 0.34 * m.weights + (m.phase === 'compile' ? 0.03 : 0);
+        }
+        function labRenderModel() {
+            const m = LAB.model, p = labProgress(), pct = Math.round(p * 100), lab = $('view-lab');
+            lab.dataset.model = m.status;
+            $('labLoadBar').hidden = m.status !== 'loading';
+            $('labLoadBar').firstElementChild.style.width = pct + '%';
+            $('labLoadBar').setAttribute('aria-valuenow', pct);
+            let text = '';
+            if (m.status === 'loading') {
+                text = m.phase === 'kernels' ? 'Pobieram kernele WebGPU'
+                    : m.phase === 'download' ? `Pobieram model: ${labFmt.bytes(m.download * (m.downloadBytes || LAB_MODEL_BYTES))} z ${labFmt.bytes(m.downloadBytes || LAB_MODEL_BYTES)}`
+                    : m.phase === 'weights' ? 'Ładuję wagi na kartę graficzną' : 'Kompiluję model';
+            } else if (m.status === 'ready') {
+                text = `Model jest na karcie graficznej (${m.info?.gpu || 'WebGPU'})${m.info?.fromCache ? ', wczytany z pamięci podręcznej' : ''}.`;
+            }
+            if (text) $('labLoadText').textContent = text;
+            $('labLoadError').hidden = m.status !== 'error';
+            $('labLoadError').textContent = m.error;
+            document.querySelectorAll('.js-load').forEach(b => { b.disabled = !LAB_HAS_GPU || m.status === 'loading' || m.status === 'ready'; });
+            document.querySelectorAll('.js-wait').forEach(el => { el.hidden = m.status === 'ready'; });
+            $('labLoadBtn').hidden = m.status === 'ready';
+            $('labStart').querySelector('span').textContent = m.status === 'idle' ? 'Zacznij' : 'Dalej';
+            $('labStart').disabled = !LAB_HAS_GPU;
+            LAB.maps.model?.update({ loaded: m.status === 'ready' ? Infinity : m.weights * LAB.maps.model.total });
+            labRenderStatus(); labRenderLocks();
+        }
+        function labRenderStatus() {
+            const el = $('labStatus'), m = LAB.model, t = LAB.train;
+            let state = 'idle', text = 'Model niepobrany';
+            if (!LAB_HAS_GPU) text = 'Brak WebGPU';
+            else if (labBusy()) { state = 'busy'; text = t.status === 'paused' ? 'Pauza' : `Trening ${t.step} / ${t.total || LAB.steps}`; }
+            else if (m.status === 'loading') { state = 'busy'; text = `Ładowanie ${Math.round(labProgress() * 100)}%`; }
+            else if (m.status === 'error') { state = 'error'; text = 'Błąd pobierania'; }
+            else if (m.status === 'ready') { state = 'ready'; text = labTrained() ? 'Adapter wytrenowany' : 'Model gotowy'; }
+            el.dataset.state = state;
+            el.textContent = text;
+        }
+        // Co wolno kliknąć w danym stanie.
+        function labRenderLocks() {
+            const ready = labReady(), busy = labBusy(), canCompare = labTrained() && !busy;
+            $('labAskBtn').disabled = !ready || LAB.ask.busy;
+            $('labBaselineBtn').disabled = !ready || LAB.baseline.busy;
+            $('labTrainBtn').disabled = !ready || labPairs().length === 0;
+            document.querySelectorAll('#labGroups button, #labRanks button, #labTasks button').forEach(b => { b.disabled = busy; });
+            ['labCustom', 'labProbeInput', 'labSetSteps', 'labSetLr', 'labSetBatch'].forEach(id => { $(id).disabled = busy; });
+            $('labCmpBtn').disabled = !canCompare || LAB.cmp.busy || !$('labCmpInput').value.trim();
+            $('labStrength').disabled = !canCompare || LAB.cmp.busy;
+            document.querySelectorAll('#labCmpChips button').forEach(b => { b.disabled = !canCompare || LAB.cmp.busy; });
+            $('labCmpLocked').hidden = canCompare;
+            $('labCmpLocked').textContent = busy ? 'Trening jeszcze trwa. Porównasz odpowiedzi, gdy się skończy.' : 'Najpierw wytrenuj adapter w kroku „Trenuj”.';
+            $('labDownloadBtn').disabled = !canCompare;
+            $('labDownloadNote').hidden = canCompare;
+        }
+        async function labLoadModel() {
+            const m = LAB.model;
+            if (!LAB_HAS_GPU || m.status === 'loading' || m.status === 'ready') return;
+            Object.assign(m, { status: 'loading', phase: 'kernels', kernels: 0, download: 0, downloadBytes: 0, weights: 0, error: '' });
+            labRenderModel();
+            try {
+                const info = await labEngine.call('load', { modelUrl: LAB_MODEL_URL, tokenizerRepo: LAB_TOKENIZER });
+                Object.assign(m, { status: 'ready', phase: 'ready', kernels: 1, download: 1, weights: 1, info: { gpu: info.gpu, fileBytes: info.fileBytes, fromCache: info.fromCache, parameters: info.parameters } });
+            } catch (err) {
+                Object.assign(m, { status: 'error', error: labErr(err) });
+            }
+            labRenderModel(); labRenderSave(); labTokenize();
+        }
+
+        // ─── Generowanie tekstu ───
+        let labGenSeq = 0;
+        async function labGenerate(prompt, strengths, maxNewTokens, onToken, speedEl) {
+            const id = `g${++labGenSeq}`, counts = strengths.map(() => 0);
+            let t0 = 0;
+            if (speedEl) speedEl.textContent = '';
+            LAB.sinks.set(id, (row, text) => {
+                const now = performance.now();
+                counts[row]++; t0 ||= now;
+                const n = Math.max(...counts);
+                if (speedEl && n >= 3 && now > t0) speedEl.textContent = `${labFmt.int((n - 1) / (now - t0) * 1000)} tokenów na sekundę`;
+                onToken(row, text);
+            });
+            try { return await labEngine.call('generate', { id, prompt, strengths, maxNewTokens }); }
+            finally { LAB.sinks.delete(id); }
+        }
+        function labSetAnswer(el, text, busy, placeholder = '') {
+            el.textContent = text || (busy ? '' : placeholder);
+            el.classList.toggle('empty', !text);
+            el.classList.toggle('busy', busy);
+        }
+        async function labAsk() {
+            const prompt = $('labAskInput').value.trim(), out = $('labAskAnswer');
+            if (LAB.ask.busy || !labReady() || !prompt) return;
+            LAB.ask.busy = true; labRenderLocks(); labSetAnswer(out, '', true);
+            try { const [text] = await labGenerate(prompt, [0], 72, (_, t) => labSetAnswer(out, t, true), $('labAskSpeed')); labSetAnswer(out, text, false); }
+            catch (err) { labSetAnswer(out, labErr(err), false); }
+            LAB.ask.busy = false; labRenderLocks();
+        }
+        async function labBaseline() {
+            const prompt = labProbe(), out = $('labBaselineAnswer'), b = LAB.baseline;
+            if (b.busy || !labReady()) return;
+            Object.assign(b, { busy: true, prompt, text: '' }); labRenderLocks(); labSetAnswer(out, '', true);
+            try { const [text] = await labGenerate(prompt, [0], 56, (_, t) => labSetAnswer(out, t, true)); b.text = text; }
+            catch (err) { b.text = labErr(err); }
+            b.busy = false; labSetAnswer(out, b.text, false); labRenderLocks();
+        }
+
+        // ─── Jak działa LoRA: kształty i demo BA ───
+        function labRenderShape() {
+            const r = LAB.demoRank, t = 7 + Math.sqrt(r) * 8, ax = 40 + t + 84, rx = ax + 150 + 84, w = rx + 150 + 36;
+            const dim = (x, y, s, live = false, anchor = 'middle') => `<text x="${x}" y="${y}" class="sd-dim${live ? ' live' : ''}" text-anchor="${anchor}">${s}</text>`;
+            const op = (x, s) => `<text x="${x}" y="130" class="sd-op" text-anchor="middle">${s}</text>`;
+            $('labShape').innerHTML = `<svg class="shape-diagram" viewBox="0 0 ${w} 240" role="img" aria-label="B o wymiarach m na ${r} razy A o wymiarach ${r} na n daje BA o wymiarach m na n.">
+                <rect class="sd-live" x="40" y="43" width="${t}" height="150" rx="3"/>${dim(28, 127, 'm', false, 'end')}${dim(40 + t / 2, 33, 'r', true)}${op(40 + t + 42, '×')}
+                <rect class="sd-live" x="${ax}" y="${118 - t / 2}" width="150" height="${t}" rx="3"/>${dim(ax - 10, 127, 'r', true, 'end')}${dim(ax + 75, 118 - t / 2 - 10, 'n')}${op(ax + 150 + 42, '=')}
+                <rect class="sd-result" x="${rx}" y="43" width="150" height="150" rx="3"/>${dim(rx + 160, 127, 'm', false, 'start')}${dim(rx + 75, 33, 'n')}
+                <text x="${rx + 75}" y="131" class="sd-name" text-anchor="middle">BA</text><text x="${40 + t / 2}" y="229" class="sd-name small" text-anchor="middle">B</text><text x="${ax + 75}" y="${118 + t / 2 + 36}" class="sd-name small" text-anchor="middle">A</text></svg>`;
+            const full = 1024 * 1024, small = r * 2048;
+            $('labDemoW').textContent = labFmt.int(full);
+            $('labDemoBA').textContent = labFmt.int(small);
+            $('labDemoPct').textContent = labFmt.pct(small / full);
+            $('labDemoFoot').textContent = `Macierz 1024 × 1024, jak każda macierz uwagi w tym modelu, ranga ${r}. Paski na rysunku są poszerzone, żeby było je widać.`;
+            document.querySelectorAll('#labDemoRanks button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.rank === r));
+        }
+        const LAB_BA_N = 18;
+        function labBaValues() {
+            const r = LAB.demoRank, s = LAB.demoSeed, N = LAB_BA_N, B = [], A = [], BA = [];
+            for (let i = 0; i < N; i++) B.push(Array.from({ length: r }, (_, k) => LAB.demoZero ? 0 : 0.7 * Math.sin(i * (0.31 + 0.17 * k) + 1.7 * k + s * 2.1) + 0.6 * (labNoise(i, k, 11 + s) - 0.5)));
+            for (let k = 0; k < r; k++) A.push(Array.from({ length: N }, (_, j) => 0.7 * Math.cos(j * (0.27 + 0.13 * k) + 2.3 * k + s * 1.3) + 0.6 * (labNoise(k, j, 29 + s) - 0.5)));
+            for (let i = 0; i < N; i++) BA.push(Array.from({ length: N }, (_, j) => { let v = 0; for (let k = 0; k < r; k++) v += B[i][k] * A[k][j]; return v / Math.sqrt(r) * 1.4; }));
+            return { B, A, BA };
+        }
+        function labDrawBa() {
+            const cv = $('labBaCanvas'), d = cv.clientWidth;
+            if (!d) return;
+            const dpr = Math.min(2, window.devicePixelRatio || 1), ctx = cv.getContext('2d');
+            if (cv.width !== Math.round(d * dpr)) cv.width = cv.height = Math.round(d * dpr);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            ctx.clearRect(0, 0, d, d);
+            const r = LAB.demoRank, N = LAB_BA_N, gapCells = 0.85, g = d / (r + gapCells + N), size = g * 0.86, off = (r + gapCells) * g;
+            const { B, A, BA } = labBaValues(), hv = LAB.demoHover;
+            const cell = (x, y, v, strong) => {
+                ctx.globalAlpha = hv && !strong ? 0.22 : 1;
+                ctx.fillStyle = labRgb(labDiverge(v));
+                ctx.beginPath();
+                ctx.roundRect ? ctx.roundRect(x, y, size, size, Math.max(1, g * 0.18)) : ctx.rect(x, y, size, size);
+                ctx.fill();
+            };
+            for (let i = 0; i < N; i++) for (let k = 0; k < r; k++) cell(k * g, off + i * g, B[i][k], hv && hv[0] === i);
+            for (let k = 0; k < r; k++) for (let j = 0; j < N; j++) cell(off + j * g, k * g, A[k][j], hv && hv[1] === j);
+            for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) cell(off + j * g, off + i * g, BA[i][j], hv && hv[0] === i && hv[1] === j);
+            ctx.globalAlpha = 1;
+            if (hv) {
+                ctx.strokeStyle = LAB_RGB.ink; ctx.lineWidth = 2;
+                ctx.strokeRect(off + hv[1] * g - 1, off + hv[0] * g - 1, size + 2, size + 2);
+            }
+            cv.dataset.rank = r; cv.dataset.zero = LAB.demoZero; cv.dataset.seed = LAB.demoSeed;
+            $('labBaFoot').textContent = hv
+                ? `Wiersz ${hv[0] + 1} macierzy B razy kolumna ${hv[1] + 1} macierzy A daje ${labDec(BA[hv[0]][hv[1]], 2)}.`
+                : LAB.demoZero ? 'Krok 0: B to same zera, więc BA też. Model zachowuje się dokładnie jak oryginał.'
+                : 'Każda komórka BA to jeden wiersz B razy jedna kolumna A. Wskaż komórkę, żeby zobaczyć które.';
+        }
+        function labBaPointer(e) {
+            const cv = $('labBaCanvas'), box = cv.getBoundingClientRect(), g = box.width / (LAB.demoRank + 0.85 + LAB_BA_N), off = (LAB.demoRank + 0.85) * g;
+            const j = Math.floor((e.clientX - box.left - off) / g), i = Math.floor((e.clientY - box.top - off) / g);
+            const next = i >= 0 && j >= 0 && i < LAB_BA_N && j < LAB_BA_N ? [i, j] : null;
+            if (String(next) !== String(LAB.demoHover)) { LAB.demoHover = next; labDrawBa(); }
+        }
+
+        // ─── Adapter: gdzie i jak duży ───
+        function labRenderAdapter() {
+            const chosen = labChosen(), trainable = labTrainable(), lab = $('view-lab');
+            lab.dataset.rank = LAB.rank; lab.dataset.trainable = trainable; lab.dataset.groups = Object.keys(LAB.groups).filter(k => LAB.groups[k]).join(',');
+            LAB.maps.adapter?.update({ loaded: Infinity, adapted: new Set(chosen.map(t => t.name)), rank: LAB.rank });
+            document.querySelectorAll('#labGroups button').forEach(b => b.setAttribute('aria-pressed', !!LAB.groups[b.dataset.group]));
+            document.querySelectorAll('#labRanks button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.rank === LAB.rank));
+            $('labFrozen').textContent = $('labHeroFrozen').textContent = labFmt.compact(LAB_PARAMS);
+            $('labTrainable').textContent = labFmt.int(trainable);
+            $('labHeroTrainable').textContent = labFmt.compact(trainable);
+            $('labShare').textContent = labFmt.pct(trainable / LAB_PARAMS);
+            $('labAdapted').textContent = chosen.length;
+            $('labAdaptedLabel').textContent = labPlural(chosen.length, 'macierz z adapterem', 'macierze z adapterem', 'macierzy z adapterem');
+            $('labShareBar').style.width = (trainable / LAB_PARAMS * 100) + '%';
+            labRenderSave(); labRenderTrain();
+        }
+
+        // ─── Dane treningowe ───
+        function labRenderData() {
+            const ds = labDataset(), pairs = ds.pairs, custom = LAB.task === 'custom';
+            $('view-lab').dataset.task = LAB.task;
+            LAB.selected = Math.max(0, Math.min(LAB.selected, pairs.length - 1));
+            document.querySelectorAll('#labTasks button').forEach(b => b.setAttribute('aria-checked', b.dataset.task === LAB.task));
+            $('labBlurb').textContent = ds.blurb;
+            $('labCustom').hidden = !custom;
+            $('labPairCount').textContent = `${pairs.length} ${labPlural(pairs.length, 'przykład', 'przykłady', 'przykładów')}` + (custom && pairs.length < 4 ? '. Dodaj więcej, inaczej model po prostu wykuje je na pamięć.' : '');
+            $('labPairs').hidden = pairs.length === 0;
+            $('labPairs').innerHTML = pairs.map((p, i) => `<button class="pair" data-i="${i}" aria-pressed="${i === LAB.selected}"><span>${labEsc(p.user)}</span><span>${labEsc(p.assistant)}</span></button>`).join('');
+            $('labProbeText').hidden = custom; $('labProbeInput').hidden = !custom;
+            $('labProbeText').textContent = ds.probes[0];
+            $('labProbeLabel').textContent = `Sprawdzian: „${ds.probes[0]}”`;
+            if (LAB.baseline.prompt !== ds.probes[0] && !LAB.baseline.busy) labSetAnswer($('labBaselineAnswer'), '', false, 'Zapytaj teraz. To samo pytanie wróci w trakcie treningu.');
+            $('labCmpChips').innerHTML = ds.probes.map(q => `<button class="pick q" type="button">${labEsc(q)}</button>`).join('');
+            labRenderLocks(); labRenderTrain(); labTokenize();
+        }
+        function labTokHtml(pieces, labels, probs) {
+            return pieces.map((p, i) => {
+                const reply = labels[i], prob = probs && probs[i] >= 0 ? probs[i] : null;
+                const text = p.text.replace(/\n/g, '↵').replace(/ /g, ' ');
+                return `<span class="tok${reply ? ' reply' : ''}${p.special ? ' special' : ''}"${prob !== null ? ` style="--p:${prob.toFixed(3)}" title="Prawdopodobieństwo: ${labDec(prob * 100, 0)}%"` : ''}>${labEsc(text)}</span>`;
+            }).join('');
+        }
+        let labTokSeq = 0;
+        async function labTokenize() {
+            const pair = labPairs()[LAB.selected], seq = ++labTokSeq;
+            if (!labReady() || !pair) { LAB.tokens = null; labRenderTokens(); return; }
+            try { const t = await labEngine.call('tokenize', pair); if (seq === labTokSeq) { LAB.tokens = t; labRenderTokens(); } }
+            catch { /* tokeny są tylko podglądem */ }
+        }
+        function labRenderTokens() {
+            const t = LAB.tokens;
+            $('labToks').innerHTML = t ? labTokHtml(t.pieces, t.labels) : '';
+            $('labTokCaption').hidden = !t;
+            const scored = t ? t.labels.filter(Boolean).length : 0;
+            $('labTokCount').textContent = t ? `${t.pieces.length} ${labPlural(t.pieces.length, 'token', 'tokeny', 'tokenów')}, ${scored} ${labPlural(scored, 'oceniany', 'oceniane', 'ocenianych')}` : '';
+        }
+
+        // ─── Trening ───
+        function labLrText(v) {
+            const [m, e] = v.toExponential(0).split('e-');
+            return `${m} × 10⁻${{ 3: '³', 4: '⁴', 5: '⁵' }[e] ?? e}`;
+        }
+        function labRenderTrain() {
+            const t = LAB.train, busy = labBusy(), over = t.status === 'done' || t.status === 'stopped', total = t.total || LAB.steps, lab = $('view-lab');
+            const more = Math.max(10, Math.round(LAB.steps / 2)), loss = t.losses[t.losses.length - 1];
+            lab.dataset.train = t.status; lab.dataset.step = t.step; lab.dataset.loss = loss === undefined ? '' : loss.toFixed(4);
+            const eta = t.status === 'running' && t.msPerStep ? (t.total - t.step) * t.msPerStep / 1000 : 0;
+            let msg = '';
+            if (t.status === 'tokenizing') msg = 'Zamieniam przykłady na tokeny';
+            else if (t.status === 'compiling') msg = t.detail === 'text generation' ? 'Przygotowuję generowanie tekstu' : 'Kompiluję krok treningu';
+            else if (t.status === 'paused') msg = 'Pauza';
+            else if (t.status === 'running' && eta > 0) msg = eta > 90 ? `Zostało około ${Math.round(eta / 60)} min` : `Zostało około ${Math.max(1, Math.round(eta))} s`;
+            else if (t.status === 'done') msg = 'Gotowe. Porównaj odpowiedzi w kroku „Przed i po”.';
+            else if (t.status === 'stopped') msg = 'Zatrzymano. Adapter pamięta to, czego zdążył się nauczyć.';
+            $('labTrainMsg').textContent = msg;
+            const preparing = t.status === 'tokenizing' || t.status === 'compiling';
+            $('labTrainBtn').hidden = busy && !preparing;
+            $('labTrainBtn').textContent = preparing ? 'Przygotowuję' : labTrained() ? 'Trenuj od nowa' : 'Trenuj adapter';
+            $('labTrainBtn').disabled = preparing || !labReady() || labPairs().length === 0;
+            $('labMoreBtn').hidden = busy || !over || labChanged();
+            $('labMoreBtn').textContent = `Dotrenuj ${more} ${labPlural(more, 'krok', 'kroki', 'kroków')}`;
+            $('labPauseBtn').hidden = t.status !== 'running';
+            $('labResumeBtn').hidden = t.status !== 'paused';
+            $('labStopBtn').hidden = !(t.status === 'running' || t.status === 'paused');
+            $('labChanged').hidden = !labChanged() || busy;
+            $('labTrainError').hidden = t.status !== 'error';
+            $('labTrainError').textContent = t.error;
+            $('labRStep').innerHTML = `${t.step} <small>/ ${total}</small>`;
+            $('labRLoss').textContent = loss === undefined ? '–' : labDec(loss, 2);
+            $('labRMs').textContent = t.msPerStep ? labDec(t.msPerStep / 1000, t.msPerStep < 1e4 ? 2 : 0) + ' s' : '–';
+            $('labRTps').textContent = t.tokensPerSecond ? labFmt.int(t.tokensPerSecond) : '–';
+            if (t.ops) $('labOps').textContent = `${labFmt.int(t.ops)} wywołań kerneli`;
+            labDrawLoss(); labRenderStatus();
+        }
+        function labDrawLoss() {
+            const L = LAB.train.losses, total = LAB.train.total || LAB.steps, W = 600, H = 240, l = 58, r = 18, t = 18, b = 34;
+            if (!L.length) { $('labLoss').innerHTML = '<text class="loss-txt" x="300" y="124" text-anchor="middle">Tu pojawi się wykres straty, punkt po punkcie.</text>'; return; }
+            const max = Math.max(...L) * 1.05 || 1;
+            const x = i => l + (W - l - r) * (total > 1 ? i / (total - 1) : 0), y = v => t + (H - t - b) * (1 - v / max);
+            const grid = [0, max / 2, max].map(v => `<line class="loss-grid" x1="${l}" x2="${W - r}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}"/><text class="loss-txt" x="${l - 10}" y="${(y(v) + 6).toFixed(1)}" text-anchor="end">${labDec(v, 1)}</text>`).join('');
+            const pts = L.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+            $('labLoss').innerHTML = `${grid}<text class="loss-txt" x="${l}" y="${H - 8}">krok 1</text><text class="loss-txt" x="${W - r}" y="${H - 8}" text-anchor="end">${total}</text>
+                <polyline class="loss-line" points="${pts}"/><circle class="loss-dot" cx="${x(L.length - 1).toFixed(1)}" cy="${y(L[L.length - 1]).toFixed(1)}" r="5"/>`;
+        }
+        function labRenderStepExample() {
+            const s = LAB.stepEx;
+            $('labExToks').innerHTML = s ? labTokHtml(s.example.pieces, s.example.labels, s.probabilities) : '';
+            $('labExStep').textContent = s ? `krok ${s.step}` : '';
+            $('labExCap').textContent = s ? 'Token odpowiedzi wypełnia się na żółto, gdy model coraz pewniej go przewiduje. Najedź na token, żeby zobaczyć prawdopodobieństwo.'
+                : 'Tu pojawi się przykład z każdego kroku. Token odpowiedzi wypełnia się na żółto, gdy model coraz pewniej go przewiduje. Najedź na token, żeby zobaczyć prawdopodobieństwo.';
+        }
+        function labRenderProbes() {
+            const list = LAB.probes;
+            $('labProbes').hidden = list.length === 0;
+            $('labProbesCap').hidden = list.length > 0;
+            $('labProbes').innerHTML = list.map(p => `<div class="probe"><span>krok ${p.step}</span><span>${labEsc(p.text) || '…'}</span></div>`).join('');
+        }
+        function labRenderDelta() {
+            const d = LAB.delta, cv = $('labDelta'), ctx = cv.getContext('2d');
+            $('labNorms').hidden = $('labNormsCap').hidden = !d;
+            if (!d) { ctx.clearRect(0, 0, cv.width, cv.height); $('labDeltaCap').textContent = 'Poprawka BA dla jednej macierzy. Na początku jest pusta, potem układa się w szerokie pasy. Tak wygląda niska ranga.'; $('labNorms').innerHTML = ''; return; }
+            if (cv.width !== d.size) cv.width = cv.height = d.size;
+            const img = ctx.createImageData(d.size, d.size), peak = d.peak || 1;
+            for (let i = 0; i < d.values.length; i++) {
+                const c = labDiverge(d.values[i] / peak);
+                img.data[i * 4] = c[0]; img.data[i * 4 + 1] = c[1]; img.data[i * 4 + 2] = c[2]; img.data[i * 4 + 3] = 255;
+            }
+            ctx.putImageData(img, 0, 0);
+            const name = d.module.replace('model.', '');
+            $('labDeltaCap').textContent = `Poprawka BA dla macierzy ${name}. Na początku jest pusta, potem układa się w szerokie pasy. Tak wygląda niska ranga.`;
+            const box = $('labNorms'), max = Math.max(...d.norms.map(n => n.norm), 1e-9);
+            if (box.children.length !== d.norms.length) box.innerHTML = d.norms.map(n => `<button type="button" data-module="${labEsc(n.module)}"><i></i></button>`).join('');
+            d.norms.forEach((n, i) => {
+                const b = box.children[i];
+                b.setAttribute('aria-pressed', n.module === d.module);
+                b.setAttribute('aria-label', `Macierz ${n.module.replace('model.', '')}`);
+                b.title = n.module.replace('model.', '');
+                b.firstChild.style.height = (n.norm / max * 100).toFixed(1) + '%';
+            });
+        }
+        async function labTrain(more) {
+            if (!labReady() || labBusy() || labPairs().length === 0) return;
+            const fresh = !more || labChanged() || !labTrained();
+            if (fresh) {
+                await labEngine.call('discardAdapter');
+                LAB.train = { ...LAB_TRAIN0, losses: [], status: 'tokenizing', key: labKey(), task: LAB.task };
+                LAB.probes = []; LAB.delta = null; LAB.stepEx = null;
+                Object.assign(LAB.cmp, { base: '', tuned: '', ran: false });
+                labRenderProbes(); labRenderDelta(); labRenderStepExample(); labRenderCompare();
+            } else LAB.train.status = 'tokenizing';
+            labRenderTrain(); labRenderLocks();
+            const chosen = labChosen();
+            try {
+                await labEngine.call('train', {
+                    pairs: labPairs(), lora: { rank: LAB.rank, alpha: 2 * LAB.rank, targets: chosen.map(t => t.name) },
+                    steps: fresh ? LAB.steps : Math.max(10, Math.round(LAB.steps / 2)), batch: LAB.batch, learningRate: fresh ? LAB.lr : LAB.lr / 2,
+                    seed: 7, probe: labProbe(), probeEvery: Math.max(4, Math.round(LAB.steps / 4)), watch: chosen[Math.floor(chosen.length / 2)]?.name,
+                });
+            } catch (err) {
+                Object.assign(LAB.train, { status: 'error', error: labErr(err) });
+                labRenderTrain(); labRenderLocks();
+            }
+        }
+
+        // ─── Przed i po ───
+        function labRenderCompare() {
+            const c = LAB.cmp;
+            labSetAnswer($('labCmpBase'), c.base, c.busy, 'samo W');
+            labSetAnswer($('labCmpTuned'), c.tuned, c.busy, 'W + BA');
+            $('labStrengthV').textContent = labDec(c.strength, 2) + '×';
+            $('view-lab').dataset.compared = c.ran && !c.busy;
+            labRenderLocks();
+        }
+        async function labCompare(prompt) {
+            const c = LAB.cmp, q = (prompt ?? $('labCmpInput').value).trim();
+            if (c.busy || !labReady() || !q || !labTrained() || labBusy()) return;
+            $('labCmpInput').value = q;
+            Object.assign(c, { prompt: q, base: '', tuned: '', busy: true, ran: true });
+            labRenderCompare();
+            try {
+                const out = await labGenerate(q, [0, c.strength], 64, (row, text) => { row === 0 ? c.base = text : c.tuned = text; labRenderCompare(); }, $('labCmpSpeed'));
+                Object.assign(c, { base: out[0], tuned: out[1] ?? '' });
+            } catch (err) { c.tuned = labErr(err); }
+            c.busy = false; labRenderCompare();
+        }
+
+        // ─── Zapis adaptera ───
+        const labCrcTable = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+        function labCrc32(bytes) { let c = 0xFFFFFFFF; for (let i = 0; i < bytes.length; i++) c = labCrcTable[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+        // Zip bez kompresji (metoda „stored”): nagłówki lokalne, katalog centralny, rekord końca.
+        function labZip(files, date = new Date()) {
+            const enc = new TextEncoder();
+            const time = date.getHours() << 11 | date.getMinutes() << 5 | date.getSeconds() >> 1, day = (date.getFullYear() - 1980) << 9 | (date.getMonth() + 1) << 5 | date.getDate();
+            const items = files.map(f => { const data = typeof f.data === 'string' ? enc.encode(f.data) : f.data; return { name: enc.encode(f.name), data, crc: labCrc32(data) }; });
+            const localSize = items.reduce((s, f) => s + 30 + f.name.length + f.data.length, 0), centralSize = items.reduce((s, f) => s + 46 + f.name.length, 0);
+            const out = new Uint8Array(localSize + centralSize + 22), v = new DataView(out.buffer), offsets = [];
+            let p = 0;
+            for (const f of items) {
+                offsets.push(p);
+                v.setUint32(p, 0x04034b50, true); v.setUint16(p + 4, 20, true); v.setUint16(p + 6, 0x0800, true); v.setUint16(p + 8, 0, true);
+                v.setUint16(p + 10, time, true); v.setUint16(p + 12, day, true); v.setUint32(p + 14, f.crc, true);
+                v.setUint32(p + 18, f.data.length, true); v.setUint32(p + 22, f.data.length, true); v.setUint16(p + 26, f.name.length, true); v.setUint16(p + 28, 0, true);
+                out.set(f.name, p + 30); out.set(f.data, p + 30 + f.name.length);
+                p += 30 + f.name.length + f.data.length;
+            }
+            const centralStart = p;
+            items.forEach((f, i) => {
+                v.setUint32(p, 0x02014b50, true); v.setUint16(p + 4, 20, true); v.setUint16(p + 6, 20, true); v.setUint16(p + 8, 0x0800, true); v.setUint16(p + 10, 0, true);
+                v.setUint16(p + 12, time, true); v.setUint16(p + 14, day, true); v.setUint32(p + 16, f.crc, true);
+                v.setUint32(p + 20, f.data.length, true); v.setUint32(p + 24, f.data.length, true); v.setUint16(p + 28, f.name.length, true);
+                v.setUint32(p + 42, offsets[i], true);
+                out.set(f.name, p + 46);
+                p += 46 + f.name.length;
+            });
+            v.setUint32(p, 0x06054b50, true); v.setUint16(p + 8, items.length, true); v.setUint16(p + 10, items.length, true);
+            v.setUint32(p + 12, p - centralStart, true); v.setUint32(p + 16, centralStart, true);
+            return out;
+        }
+        const labAdapterName = () => `lfm2.5-230m-lora-${LAB.train.task || LAB.task}`;
+        const labPySnippet = () => `from transformers import AutoModelForCausalLM
+from peft import PeftModel
+
+# te same wagi, których używa ta strona, przed kwantyzacją do 4 bitów
+base = AutoModelForCausalLM.from_pretrained(
+    "LiquidAI/LFM2.5-230M-GGUF", subfolder="qad")
+
+# folder z pobranego pliku zip
+model = PeftModel.from_pretrained(base, "./${labAdapterName()}")
+
+# opcjonalnie: wtop B·A w W na stałe
+model = model.merge_and_unload()`;
+        const LAB_HOW_SNIPPET = `import { getKernel } from "@huggingface/kernels";
+
+const load = (op) =>
+  getKernel(\`webgpu-kernels/\${op}\`, { version: 1 });
+const gemm = await load("ai.onnx.Gemm");
+const add = await load("ai.onnx.Add");
+
+// warstwa liniowa:  y = x·Wᵀ
+const linear = (g, x, w) =>
+  g.op(gemm, { a: x, b: w }, { attrs: { transB: 1 } }).y;
+
+// warstwa LoRA:     y = x·Wᵀ + (x·Aᵀ)·Bᵀ
+const lora = (g, x) =>
+  g.op(add, {
+    a: linear(g, x, W),
+    b: linear(g, linear(g, x, A), B),
+  }).c;`;
+        const labCodeHtml = code => code.split(/(\/\/[^\n]*|#[^\n]*|"[^"\n]*"|`[^`\n]*`)/g).map(part =>
+            part.startsWith('//') || part.startsWith('#') ? `<span class="c">${labEsc(part)}</span>` : part.startsWith('"') || part.startsWith('`') ? `<span class="y">${labEsc(part)}</span>` : labEsc(part)).join('');
+        function labRenderSave() {
+            const bytes = (labTrained() && LAB.train.trainable ? LAB.train.trainable : labTrainable()) * 4, modelBytes = LAB.model.info?.fileBytes ?? LAB_MODEL_BYTES;
+            $('labSaveSize').textContent = $('labSizeAdapter').textContent = labFmt.bytes(bytes);
+            $('labSaveModel').textContent = $('labSizeModel').textContent = labFmt.bytes(modelBytes);
+            $('labSizeBar').style.width = (bytes / modelBytes * 100) + '%';
+            $('labPyCode').innerHTML = labCodeHtml(labPySnippet());
+        }
+        async function labDownload() {
+            const btn = $('labDownloadBtn');
+            btn.disabled = true;
+            try {
+                const a = await labEngine.call('exportAdapter');
+                if (!a) return;
+                const name = labAdapterName(), t = LAB.train, ds = LAB_DATASETS.find(d => d.id === t.task);
+                const readme = [`# ${name}`, '', 'Adapter LoRA dla modelu LFM2.5-230M, wytrenowany w przeglądarce w laboratorium LoRA (edulab).', '',
+                    `- Zbiór przykładów: ${ds ? ds.title : 'własne przykłady'}`, `- Kroki: ${t.step}`, `- Trenowane parametry: ${labFmt.int(a.parameters)}`,
+                    '- Ustawienia: plik adapter_config.json (ranga, alfa, macierze z adapterem)', '', '## Użycie', '', '```python', labPySnippet(), '```', ''].join('\n');
+                const zip = labZip([{ name: `${name}/adapter_model.safetensors`, data: a.safetensors }, { name: `${name}/adapter_config.json`, data: a.config }, { name: `${name}/README.md`, data: readme }]);
+                const url = URL.createObjectURL(new Blob([zip], { type: 'application/zip' }));
+                const link = Object.assign(document.createElement('a'), { href: url, download: `${name}.zip` });
+                document.body.append(link); link.click(); link.remove();
+                setTimeout(() => URL.revokeObjectURL(url), 5000);
+                $('view-lab').dataset.exported = zip.length;
+            } catch (err) {
+                $('labDownloadNote').hidden = false; $('labDownloadNote').textContent = labErr(err);
+            } finally { labRenderLocks(); }
+        }
+
+        // ─── Start laboratorium (przy pierwszym otwarciu zakładki) ───
+        function labInit() {
+            if (LAB.started) return;
+            LAB.started = true;
+            $('labNoGpu').hidden = LAB_HAS_GPU;
+            $('labHeroActions').hidden = !LAB_HAS_GPU;
+            LAB.maps.model = labMakeMap($('labMapModel'), false);
+            LAB.maps.adapter = labMakeMap($('labMapAdapter'), true);
+            $('labDemoRanks').innerHTML = LAB_DEMO_RANKS.map(r => `<button type="button" data-rank="${r}">${r}</button>`).join('');
+            $('labRanks').innerHTML = LAB_RANKS.map(r => `<button type="button" data-rank="${r}">${r}</button>`).join('');
+            $('labGroups').innerHTML = LAB_GROUPS.map(([id, name]) => `<button type="button" class="pick" data-group="${id}">${name}</button>`).join('');
+            $('labTasks').innerHTML = [...LAB_DATASETS, { id: 'custom', kind: 'Dowolny temat', title: 'Własne przykłady' }]
+                .map(d => `<button type="button" class="task" role="radio" data-task="${d.id}"><small>${d.kind}</small><b>${d.title}</b></button>`).join('');
+            $('labCustom').value = LAB.customText; $('labProbeInput').value = LAB.customProbe;
+            $('labHowCode').innerHTML = labCodeHtml(LAB_HOW_SNIPPET);
+
+            // Model
+            document.querySelectorAll('.js-load').forEach(b => b.addEventListener('click', () => { labLoadModel(); if (b.id === 'labStart') $('lab-model').scrollIntoView({ behavior: 'smooth' }); }));
+            $('labAskForm').addEventListener('submit', e => { e.preventDefault(); labAsk(); });
+            // Jak działa LoRA
+            $('labDemoRanks').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { LAB.demoRank = +b.dataset.rank; LAB.demoHover = null; labRenderShape(); labDrawBa(); } });
+            $('labDemoZero').addEventListener('click', () => { LAB.demoZero = !LAB.demoZero; $('labDemoZero').setAttribute('aria-pressed', LAB.demoZero); $('labDemoZero').textContent = LAB.demoZero ? 'Pokaż po treningu' : 'Pokaż krok 0'; labDrawBa(); });
+            $('labDemoSeed').addEventListener('click', () => { LAB.demoSeed++; labDrawBa(); });
+            $('labBaCanvas').addEventListener('pointermove', labBaPointer);
+            $('labBaCanvas').addEventListener('pointerleave', () => { LAB.demoHover = null; labDrawBa(); });
+            new ResizeObserver(labDrawBa).observe($('labBaCanvas'));
+            // Adapter
+            $('labRanks').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { LAB.rank = +b.dataset.rank; labRenderAdapter(); } });
+            $('labGroups').addEventListener('click', e => {
+                const b = e.target.closest('button'); if (!b) return;
+                const next = { ...LAB.groups, [b.dataset.group]: !LAB.groups[b.dataset.group] };
+                if (Object.values(next).some(Boolean)) { LAB.groups = next; labRenderAdapter(); }   // co najmniej jedna grupa zostaje
+            });
+            $('labGroups').querySelectorAll('button').forEach(b => {
+                b.addEventListener('pointerenter', () => LAB.maps.adapter.update({ kind: b.dataset.group }));
+                b.addEventListener('pointerleave', () => LAB.maps.adapter.update({ kind: null }));
+            });
+            // Dane
+            $('labTasks').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { LAB.task = b.dataset.task; LAB.selected = 0; labRenderData(); } });
+            $('labPairs').addEventListener('click', e => { const b = e.target.closest('.pair'); if (b) { LAB.selected = +b.dataset.i; [...$('labPairs').children].forEach((el, i) => el.setAttribute('aria-pressed', i === LAB.selected)); labTokenize(); } });
+            $('labCustom').addEventListener('input', e => { LAB.customText = e.target.value; labStore.set('lora-lab-examples', LAB.customText); labRenderData(); });
+            $('labProbeInput').addEventListener('input', e => { LAB.customProbe = e.target.value; labStore.set('lora-lab-probe', LAB.customProbe); $('labProbeLabel').textContent = `Sprawdzian: „${labProbe()}”`; });
+            $('labBaselineBtn').addEventListener('click', labBaseline);
+            // Trening
+            $('labTrainBtn').addEventListener('click', () => labTrain(false));
+            $('labMoreBtn').addEventListener('click', () => labTrain(true));
+            $('labPauseBtn').addEventListener('click', () => labEngine.call('pause'));
+            $('labResumeBtn').addEventListener('click', () => labEngine.call('resume'));
+            $('labStopBtn').addEventListener('click', () => labEngine.call('stop'));
+            $('labNorms').addEventListener('click', e => { const b = e.target.closest('button'); if (b) labEngine.call('watch', b.dataset.module); });
+            $('labSetSteps').addEventListener('input', e => { LAB.steps = +e.target.value; $('labSetStepsV').textContent = LAB.steps; labRenderTrain(); });
+            $('labSetLr').addEventListener('input', e => { LAB.lr = LAB_LRS[+e.target.value]; $('labSetLrV').textContent = labLrText(LAB.lr); });
+            $('labSetBatch').addEventListener('input', e => { LAB.batch = +e.target.value; $('labSetBatchV').textContent = LAB.batch; });
+            // Przed i po
+            $('labCmpForm').addEventListener('submit', e => { e.preventDefault(); labCompare(); });
+            $('labCmpInput').addEventListener('input', labRenderLocks);
+            $('labCmpChips').addEventListener('click', e => { const b = e.target.closest('button'); if (b) labCompare(b.textContent); });
+            $('labStrength').addEventListener('input', e => { LAB.cmp.strength = +e.target.value; $('labStrengthV').textContent = labDec(LAB.cmp.strength, 2) + '×'; });
+            $('labStrength').addEventListener('change', () => { if (LAB.cmp.ran) labCompare(LAB.cmp.prompt); });
+            // Zapis
+            $('labDownloadBtn').addEventListener('click', labDownload);
+            $('labCopyBtn').addEventListener('click', () => navigator.clipboard?.writeText(labPySnippet()).then(() => { $('labCopyBtn').textContent = 'Skopiowano'; setTimeout(() => { $('labCopyBtn').textContent = 'Kopiuj'; }, 1500); }).catch(() => {}));
+            // Podświetlanie bieżącego kroku na pasku
+            const links = [...document.querySelectorAll('#labSteps a')];
+            const spy = new IntersectionObserver(entries => entries.forEach(en => {
+                if (en.isIntersecting) links.forEach(a => { const on = a.hash === '#' + en.target.id; a.classList.toggle('now', on); on ? a.setAttribute('aria-current', 'step') : a.removeAttribute('aria-current'); });
+            }), { rootMargin: '-40% 0px -55% 0px' });
+            document.querySelectorAll('#view-lab .sec').forEach(s => spy.observe(s));
+
+            labRenderShape(); labDrawBa(); labRenderAdapter(); labRenderData(); labRenderModel(); labRenderCompare(); labRenderProbes(); labRenderDelta(); labRenderStepExample();
+        }
+
+        // ══ Widoki: Lekcja / Laboratorium ══════════════════════════════════
+        const viewBtns = [...document.querySelectorAll('.view-btn')];
+        function setView(view, updateHash = true) {
+            viewBtns.forEach(b => { const on = b.dataset.view === view; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; });
+            $('view-lesson').hidden = view !== 'lesson';
+            $('view-lab').hidden = view !== 'lab';
+            $('labSteps').hidden = $('labStatus').hidden = view !== 'lab';
+            document.body.dataset.view = view;
+            if (view === 'lab') labInit();
+            if (updateHash) history.replaceState(null, '', view === 'lab' ? '#lab' : location.pathname + location.search);
+        }
+        function viewFromHash() {
+            const h = location.hash, lab = h === '#lab' || h.startsWith('#lab-');
+            setView(lab ? 'lab' : 'lesson', false);
+            if (h.startsWith('#lab-')) document.getElementById(h.slice(1))?.scrollIntoView();
+        }
+        viewBtns.forEach((b, i) => {
+            b.addEventListener('click', () => { setView(b.dataset.view); window.scrollTo({ top: 0 }); });
+            b.addEventListener('keydown', e => {
+                if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+                const next = viewBtns[(i + (e.key === 'ArrowRight' ? 1 : viewBtns.length - 1)) % viewBtns.length];
+                next.focus(); next.click();
+            });
+        });
+        addEventListener('hashchange', viewFromHash);
+        viewFromHash();
     </script>
 </body>
 </html>
